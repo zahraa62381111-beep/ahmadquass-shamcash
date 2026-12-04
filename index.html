@@ -101,6 +101,9 @@ footer{text-align:center;padding:8px;background:#090d16;color:#94a3b8;font-size:
 <button class="btn btn-gray" style="width:100%;margin-top:8px" onclick="closeAdmin()">إغلاق</button>
 </div>
 <div id="adminBox" style="display:none">
+<div style="background:#0f172a;padding:12px;border-radius:12px;margin-bottom:18px;border:1px solid rgba(34,197,94,.35)">
+<button class="btn btn-green" style="width:100%" onclick="saveAllChanges()">💾 حفظ التعديلات</button>
+</div>
 <h3 style="margin-bottom:10px">💾 النسخ الاحتياطي - مهم جداً</h3>
 <div style="background:#0f172a;padding:12px;border-radius:12px;margin-bottom:20px;">
 <p style="font-size:.85rem;color:#cbd5e1;line-height:1.7;margin-bottom:10px">صدّر نسخة كل فترة واحفظها عندك، مشان إذا ضاع الموبايل ما يضيع الدفتر.</p>
@@ -215,6 +218,24 @@ let defaultDevices=[ {id:"d_1",condition:"جديد",brand:"INFINIX",name:"Smart 
 let allDevices=JSON.parse(localStorage.getItem('batoul_devices')||'null');
 if(!allDevices || allDevices.length===0){ allDevices=defaultDevices.map(x=>({...x})); localStorage.setItem('batoul_devices',JSON.stringify(allDevices)); }else{ allDevices=ensureDeviceIds(allDevices.filter(d=>["INFINIX","SAMSUNG","REDMI","HONOR"].includes(d.brand)||d.brand==="XIAOMI")); }
 function save(){ localStorage.setItem('batoul_devices',JSON.stringify(allDevices)); }
+function saveAllChanges(){
+  let adInput=document.getElementById('adText');
+  if(adInput && adInput.value.trim()!==""){
+    adData={active:true,text:adInput.value.trim()};
+    localStorage.setItem('batoul_announcement',JSON.stringify(adData));
+  }
+  save();
+  saveSales();
+  savePurchases();
+  localStorage.setItem('batoul_views_settings',JSON.stringify(viewSettings));
+  checkAnnouncement();
+  checkViewsStatus();
+  render();
+  renderAdmin();
+  renderLedger();
+  updateSummary();
+  alert('تم حفظ جميع التعديلات بنجاح ✅');
+}
 let currentCondition='جديد', currentBrand='الكل';
 function setCondition(c,btn){ currentCondition=c; currentBrand='الكل'; document.querySelectorAll('.main-condition-filters button').forEach(x=>x.classList.remove('active')); btn.classList.add('active'); document.querySelectorAll('#brandFilters button').forEach((x,i)=>x.classList.toggle('active',i===0)); render(); }
 function setBrand(b,btn){ currentBrand=b; document.querySelectorAll('#brandFilters button').forEach(x=>x.classList.remove('active')); btn.classList.add('active'); render(); }
@@ -271,7 +292,7 @@ function downloadUpdatedHTML(){
   a.href=URL.createObjectURL(blob);
   a.download='batoul-updated.html';
   a.click();
-  alert('تم تحميل الملف المحدّث ✅ ارفع هاد الملف بدل القديم - الدفاتر بيضلو محفوظين عندك بس، لا تنسى تصدير نسخة احتياطية كمان');
+  alert('تم تحميل الملف المحدّث ✅ ارفع هاد الملف بدل القديم - الدفاتر بيضلو محفوظين عندك بس وما بينشرو');
 }
 render();
 </script>
