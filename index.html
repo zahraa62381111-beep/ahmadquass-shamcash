@@ -3,384 +3,254 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>بورصة أسعار الأجهزة في حمص - منصة البتول</title>
+<title>معرض جوالات / المخرم الفوقاني - منصة البتول</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
-body{background:#0f172a;color:#fff}
-header{padding:18px 8%;background:rgba(15,23,42,.95);position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid rgba(255,255,255,.05)}
-.logo{font-weight:900;color:#00b4d8;font-size:22px;cursor:pointer;user-select:none}
-.hero{min-height:50vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:160px 8% 40px}
-.hero-content{background:rgba(30,41,59,.6);padding:35px;border-radius:28px;max-width:700px;border:1px solid rgba(255,255,255,.08)}
-.hero-desc{color:#cbd5e1;font-size:1.05rem;line-height:1.8;margin:15px 0 20px;padding:0 10px}
-.views-badge{background:rgba(0,180,216,.2);color:#00b4d8;padding:8px 20px;border-radius:20px;font-weight:700;display:inline-block;margin-top:10px;border:1px solid rgba(0,180,216,.4)}
-/* شريط الإعلانات الديناميكي */
-.announcement-banner{background:linear-gradient(135deg, #eab308, #ca8a04);color:#0f172a;padding:12px 20px;text-align:center;font-weight:900;font-size:1.1rem;display:none;margin-bottom:20px;border-radius:15px;box-shadow:0 4px 15px rgba(234,179,8,.3)}
-.products{padding:20px 8% 60px}
-.section-title{text-align:center;font-size:2.1rem;margin-bottom:15px}.section-title span{color:#00b4d8}
-.search-container{max-width:500px;margin:0 auto 25px}
-.search-input{width:100%;padding:12px 20px;border-radius:30px;border:1px solid rgba(0,180,216,.3);background:#1e293b;color:#fff;outline:none;text-align:center;font-size:1rem}
-.main-condition-filters{display:flex;gap:15px;justify-content:center;margin-bottom:20px}
-.main-condition-filters button{padding:12px 25px;border-radius:30px;border:2px solid #00b4d8;background:#1e293b;color:#fff;font-weight:900;cursor:pointer;font-size:1.05rem}
+html,body{min-height:100vh;overflow-x:hidden}
+body{background:#0f172a;color:#fff;display:flex;flex-direction:column}
+header{padding:10px 8%;background:rgba(15,23,42,.95);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);flex-shrink:0}
+.logo{font-weight:900;color:#00b4d8;font-size:19px;cursor:pointer;user-select:none}
+.hero{padding:10px 8% 6px;text-align:center;flex-shrink:0}
+.hero-content{background:rgba(30,41,59,.6);padding:11px 16px;border-radius:18px;max-width:700px;margin:0 auto;border:1px solid rgba(255,255,255,.08)}
+.hero-content h1{font-size:1.25rem;line-height:1.3}
+.hero-desc{color:#cbd5e1;font-size:.82rem;line-height:1.4;margin:4px 0}
+.views-badge{background:rgba(0,180,216,.2);color:#00b4d8;padding:4px 14px;border-radius:20px;font-weight:700;display:inline-block;margin-top:4px;border:1px solid rgba(0,180,216,.4);font-size:.8rem}
+.announcement-banner{background:linear-gradient(135deg, #eab308, #ca8a04);color:#0f172a;padding:8px 14px;text-align:center;font-weight:900;font-size:.9rem;display:none;margin-bottom:8px;border-radius:12px}
+.products{padding:6px 8% 18px;flex:1;display:flex;flex-direction:column}
+.search-container{max-width:380px;margin:0 auto 8px;width:100%}
+.search-input{width:100%;padding:8px 14px;border-radius:30px;border:1px solid rgba(0,180,216,.3);background:#1e293b;color:#fff;outline:none;text-align:center;font-size:.85rem}
+.main-condition-filters{display:flex;gap:8px;justify-content:center;margin-bottom:8px;flex-wrap:wrap}
+.main-condition-filters button{padding:8px 20px;border-radius:30px;border:2px solid #00b4d8;background:#1e293b;color:#fff;font-weight:900;cursor:pointer;font-size:.88rem}
 .main-condition-filters button.active{background:#00b4d8;color:#0f172a}
-.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
-.filters button{padding:10px 20px;border-radius:30px;border:1px solid rgba(0,180,216,.4);background:#1e293b;color:#fff;font-weight:800;cursor:pointer}
-.filters button.active{background:#00b4d8;color:#fff}
-.subfilters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:25px}
-.subfilters button{padding:7px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.15);background:#0f172a;color:#cbd5e1;cursor:pointer}
-.subfilters button.active{background:#fff;color:#0f172a;font-weight:800}
-.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:1200px;margin:0 auto}
-.card{background:#1e293b;border-radius:22px;padding:20px;text-align:center;border:1px solid rgba(255,255,255,.06);position:relative}
-.card:hover{transform:translateY(-5px);border-color:rgba(0,180,216,.3)}
-.price{color:#00b4d8;font-weight:900;font-size:1.6rem;margin:10px 0}
-.badge{display:inline-block;background:rgba(0,180,216,.15);color:#00b4d8;padding:6px 18px;border-radius:20px;font-size:.9rem}
-.brand-tag{display:inline-block;background:#eab308;color:#0f172a;padding:4px 12px;border-radius:20px;font-size:.8rem;font-weight:900}
-.condition-tag{position:absolute;top:15px;left:15px;padding:4px 10px;border-radius:10px;font-size:.75rem;font-weight:800}
+.filters{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.filters button{padding:6px 13px;border-radius:30px;border:1px solid rgba(0,180,216,.4);background:#1e293b;color:#fff;font-weight:800;cursor:pointer;font-size:.8rem}
+.filters button.active{background:#00b4d8;color:#0f172a}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;max-width:1100px;margin:0 auto;width:100%;align-content:start}
+.card{background:#1e293b;border-radius:16px;padding:8px;text-align:center;border:1px solid rgba(255,255,255,.06);position:relative;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.card:hover{border-color:rgba(0,180,216,.3)}
+.card h3{font-size:.88rem;line-height:1.3;margin:4px 0;word-break:break-word}
+.card-img-wrap{width:100%;height:110px;background:#fff;border-radius:11px;margin-bottom:5px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:4px;flex-shrink:0}
+.card-img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.card-noimg{width:100%;height:110px;border-radius:11px;margin-bottom:5px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0}
+.spec-badge{display:inline-block;background:rgba(0,180,216,.15);color:#00b4d8;padding:3px 9px;border-radius:20px;font-size:.72rem;font-weight:700}
+.brand-tag{display:inline-block;background:#eab308;color:#0f172a;padding:2px 9px;border-radius:20px;font-size:.68rem;font-weight:900}
+.condition-tag{position:absolute;top:7px;left:7px;padding:3px 7px;border-radius:7px;font-size:.62rem;font-weight:800;z-index:2}
 .cond-new{background:#22c55e;color:#fff}
 .cond-used{background:#f97316;color:#fff}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:5px;background:#25D366;color:#fff;text-decoration:none;font-weight:900;font-size:.78rem;padding:7px 10px;border-radius:20px;margin-top:6px;width:100%;flex-shrink:0}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:10000;display:none;align-items:center;justify-content:center;padding:15px}
-.modal-box{background:#1e293b;padding:22px;border-radius:20px;max-width:550px;width:100%;max-height:90vh;overflow:auto}
+.modal-box{background:#1e293b;padding:22px;border-radius:20px;max-width:580px;width:100%;max-height:90vh;overflow:auto}
 .modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#0f172a;color:#fff;margin-bottom:10px;outline:none;font-family:'Cairo',sans-serif}
+.row2{display:flex;gap:10px}.row2 input,.row2 select{flex:1}
 .btn{padding:11px 18px;border-radius:30px;font-weight:800;border:none;cursor:pointer}
 .btn-blue{background:#00b4d8;color:#fff;width:100%}.btn-green{background:#22c55e;color:#fff}.btn-red{background:#ef4444;color:#fff}.btn-gray{background:#334155;color:#fff}
+.btn-small{padding:6px 12px;font-size:.8rem}
 .admin-item{background:#0f172a;padding:12px;border-radius:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-footer{text-align:center;padding:25px;background:#090d16;color:#94a3b8}
+.admin-thumb{width:50px;height:50px;object-fit:contain;background:#fff;border-radius:8px;padding:2px}
+.img-preview{width:100%;height:150px;object-fit:contain;background:#fff;border-radius:12px;display:none;margin-bottom:10px;border:1px solid rgba(255,255,255,.15);padding:6px}
+.sale-card{background:#0f172a;padding:13px;border-radius:12px;margin-bottom:10px;border:1px solid rgba(255,255,255,.08);border-right:4px solid #22c55e}
+.sale-card.installment{border-right-color:#eab308}
+.buy-card{background:#0f172a;padding:13px;border-radius:12px;margin-bottom:10px;border:1px solid rgba(255,255,255,.08);border-right:4px solid #00b4d8}
+.buy-card.installment{border-right-color:#eab308}
+.sale-tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.75rem;font-weight:900;margin-left:5px}
+.tag-cash{background:#22c55e;color:#fff}.tag-inst{background:#eab308;color:#0f172a}.tag-buy{background:#00b4d8;color:#fff}
+.ledger-tabs{display:flex;gap:8px;margin:22px 0 10px}
+.ledger-tabs button{flex:1;padding:10px;border-radius:20px;border:2px solid rgba(255,255,255,.15);background:#0f172a;color:#fff;font-weight:900;cursor:pointer}
+.ledger-tabs button.active-sale{background:#22c55e;color:#fff;border-color:#22c55e}
+.ledger-tabs button.active-buy{background:#00b4d8;color:#fff;border-color:#00b4d8}
+.summary-box{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.summary-item{background:#0f172a;padding:10px;border-radius:12px;text-align:center;border:1px solid rgba(255,255,255,.08)}
+.summary-item b{display:block;font-size:1.05rem;margin-top:3px}
+footer{text-align:center;padding:8px;background:#090d16;color:#94a3b8;font-size:.75rem;flex-shrink:0}
+@media (max-width:480px){ .summary-box{grid-template-columns:1fr 1fr} .row2{flex-direction:column;gap:0} }
 </style>
 </head>
 <body>
 <header>
 <div class="logo" ondblclick="openAdmin()">منصة البتول</div>
+<div style="font-size:.8rem;color:#a5f3fc;font-weight:700" id="realDate">تاريخ التحديث</div>
 </header>
-
 <section class="hero"><div class="hero-content">
-<!-- شريط الإعلان الذي تتحكم به من لوحة التحكم -->
 <div id="announcementDisplay" class="announcement-banner"></div>
-
-<h1>أسعار الأجهزة في <span style="color:#00b4d8">حمص</span></h1>
-<p class="hero-desc">منصة تعرض لكم أسعار الجوالات بشكل يومي ومستمر وفقاً لأسعار السوق في حمص.</p>
-<p style="margin-top:10px;color:#a5f3fc;font-weight:700;" id="realDate">تاريخ التحديث</p>
-<div id="viewsContainer" style="display:none;">
-<div class="views-badge" id="viewsCounterText">👀 عدد المشاهدات: 0</div>
-</div>
+<h1>معرض جوالات / <span style="color:#00b4d8">المخرم الفوقاني</span></h1>
+<p class="hero-desc">تشكيلة أجهزتنا المتوفرة حالياً في المعرض - المخرم الفوقاني.</p>
+<div id="viewsContainer" style="display:none;"><div class="views-badge" id="viewsCounterText">👀 عدد المشاهدات: 0</div></div>
 </div></section>
-
 <section class="products">
-<h2 class="section-title">أسعار أجهزة <span>المنصة الحالية</span></h2>
-<div class="search-container">
-<input type="text" id="searchInput" class="search-input" placeholder="🔍 ابحث عن جهاز معّين..." oninput="render()">
-</div>
-
-<!-- خيار جديد / مستعمل الرئيسي -->
+<div class="search-container"><input type="text" id="searchInput" class="search-input" placeholder="🔍 ابحث عن جهاز معّين..." oninput="render()"></div>
 <div class="main-condition-filters">
 <button class="active" onclick="setCondition('جديد',this)">✨ أجهزة جديدة</button>
-<button onclick="setCondition('مستعمل',this)">🔄 أجهزة مستعملة</button>
+<button onclick="setCondition('مستعمل',this)">🔄 جوالات مستعملة</button>
 </div>
-
 <div class="filters" id="brandFilters">
 <button class="active" onclick="setBrand('الكل',this)">الكل</button>
-<button onclick="setBrand('SAMSUNG',this)">سامسونج</button>
-<button onclick="setBrand('APPLE',this)">أبل</button>
-<button onclick="setBrand('XIAOMI',this)">شاومي</button>
-<button onclick="setBrand('INFINIX',this)">انفينكس</button>
-<button onclick="setBrand('POCO',this)">بوكو</button>
-<button onclick="setBrand('ONEPLUS',this)">ون بلاس</button>
-<button onclick="setBrand('HONOR',this)">هونر</button>
-<button onclick="setBrand('TECNO',this)">تكنو</button>
+<button onclick="setBrand('INFINIX',this)">Infinix</button>
+<button onclick="setBrand('SAMSUNG',this)">Samsung</button>
+<button onclick="setBrand('REDMI',this)">Redmi</button>
+<button onclick="setBrand('HONOR',this)">Honor</button>
 </div>
-<div class="subfilters" id="catFilters"></div>
 <div class="cards-grid" id="storeGrid"></div>
 </section>
-
-<!-- لوحة التحكم الكاملة -->
 <div class="modal" id="adminModal">
 <div class="modal-box">
-<h2 style="text-align:center;margin-bottom:15px">🔒 لوحة التحكم الشاملة</h2>
+<h2 style="text-align:center;margin-bottom:15px">🔒 لوحة التحكم</h2>
 <div id="loginBox">
 <input type="password" id="adminPass" placeholder="كلمة المرور">
 <button class="btn btn-blue" onclick="checkPass()">دخول</button>
 <button class="btn btn-gray" style="width:100%;margin-top:8px" onclick="closeAdmin()">إغلاق</button>
 </div>
 <div id="adminBox" style="display:none">
-
-<!-- قسم إنشاء وإدارة الإعلانات -->
+<h3 style="margin-bottom:10px">💾 النسخ الاحتياطي - مهم جداً</h3>
+<div style="background:#0f172a;padding:12px;border-radius:12px;margin-bottom:20px;">
+<p style="font-size:.85rem;color:#cbd5e1;line-height:1.7;margin-bottom:10px">صدّر نسخة كل فترة واحفظها عندك، مشان إذا ضاع الموبايل ما يضيع الدفتر.</p>
+<div style="display:flex;gap:8px">
+<button class="btn btn-green" style="flex:1" onclick="exportBackup()">تصدير نسخة 📥</button>
+<button class="btn btn-blue" style="flex:1" onclick="document.getElementById('importFile').click()">استرجاع نسخة 📤</button>
+<input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(this)">
+</div>
+</div>
 <h3 style="margin-bottom:10px">📢 نظام إدارة الإعلانات</h3>
 <div style="background:#0f172a;padding:12px;border-radius:12px;margin-bottom:20px;">
-<textarea id="adText" placeholder="اكتب نص الإعلان هنا (مثال: عروض خاصة بمناسبة رأس السنة...)"></textarea>
-<div style="display:flex;gap:10px;align-items:center;margin-top:5px;">
-<button class="btn btn-green" style="flex:1" onclick="saveAnnouncement()">نشر / تحديث الإعلان 📢</button>
-<button class="btn btn-red" style="flex:1" onclick="hideAnnouncement()">إيقاف وحذف الإعلان ❌</button>
+<textarea id="adText" placeholder="اكتب نص الإعلان هنا..."></textarea>
+<div style="display:flex;gap:10px;margin-top:5px;">
+<button class="btn btn-green" style="flex:1" onclick="saveAnnouncement()">نشر الإعلان 📢</button>
+<button class="btn btn-red" style="flex:1" onclick="hideAnnouncement()">إيقاف الإعلان ❌</button>
 </div>
 </div>
-
-<!-- قسم تغيير كلمة المرور -->
 <h3 style="margin-bottom:10px">🔑 تغيير كلمة المرور</h3>
 <div style="background:#0f172a;padding:12px;border-radius:12px;margin-bottom:20px;">
 <input type="password" id="newAdminPass" placeholder="كلمة المرور الجديدة">
 <button class="btn btn-green" style="width:100%" onclick="changePassword()">حفظ كلمة المرور 🔑</button>
 </div>
-
-<!-- قسم عداد المشاهدات -->
-<h3 style="margin-bottom:10px">👀 إعدادات عداد المشاهدات</h3>
+<h3 style="margin-bottom:10px">👀 عداد المشاهدات</h3>
 <div style="background:#0f172a;padding:12px;border-radius:12px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;">
 <span>حالة العدّاد: <b id="statusLabel" style="color:#22c55e">متوقف</b></span>
 <button class="btn btn-green" id="toggleViewsBtn" onclick="toggleViews()">تشغيل العدّاد</button>
 </div>
-
-<!-- قسم إضافة الأجهزة -->
-<h3>➕ إضافة جهاز جديد</h3>
+<h3>➕ إضافة جهاز جديد للمعرض</h3>
 <select id="newCondition"><option value="جديد">جهاز جديد ✨</option><option value="مستعمل">جهاز مستعمل 🔄</option></select>
-<select id="newBrand">
-<option value="SAMSUNG">SAMSUNG</option>
-<option value="APPLE">APPLE</option>
-<option value="XIAOMI">XIAOMI</option>
-<option value="INFINIX">INFINIX</option>
-<option value="POCO">POCO</option>
-<option value="ONEPLUS">ONEPLUS</option>
-<option value="HONOR">HONOR</option>
-<option value="TECNO">TECNO</option>
-</select>
-<input id="newCat" placeholder="الفئة: مثلا سامسونج S أو أبل Pro">
-<input id="newName" placeholder="اسم الجهاز: مثلا Galaxy S24 Ultra">
-<input id="newPrice" type="number" placeholder="السعر بالدولار: مثلا 850">
-<button class="btn btn-blue" onclick="addDevice()">إضافة الجهاز ✅</button>
-
-<h3 style="margin:20px 0 10px">📋 كل الأجهزة - تعديل / حذف كامل</h3>
+<select id="newBrand"><option value="INFINIX">INFINIX</option><option value="SAMSUNG">SAMSUNG</option><option value="REDMI">REDMI</option><option value="HONOR">HONOR</option></select>
+<input id="newName" placeholder="اسم الجهاز: مثلا Note 10S">
+<div class="row2"><input id="newStorage" placeholder="الذاكرة: مثلا 128"><input id="newRam" placeholder="الرام: مثلا 6"></div>
+<label style="font-size:.85rem;color:#cbd5e1;display:block;margin-bottom:5px">📸 صورة الجهاز (اختياري):</label>
+<input type="file" id="newImage" accept="image/*" onchange="previewImage(this)">
+<img id="imgPreview" class="img-preview">
+<button class="btn btn-blue" onclick="addDevice()">إضافة للمعرض ✅</button>
+<h3 style="margin:20px 0 10px">📋 كل الأجهزة - تعديل / حذف</h3>
 <div id="adminList"></div>
+<div class="ledger-tabs">
+<button id="tabSale" class="active-sale" onclick="switchLedger('sale')">📒 دفتر المبيعات</button>
+<button id="tabBuy" onclick="switchLedger('buy')">🛒 دفتر الشراء</button>
+</div>
+<div class="summary-box">
+<div class="summary-item">💰 إجمالي المبيعات<b id="sumSales" style="color:#22c55e">0</b></div>
+<div class="summary-item">🛒 إجمالي الشراء<b id="sumBuys" style="color:#00b4d8">0</b></div>
+<div class="summary-item">📈 الربح التقريبي<b id="sumProfit" style="color:#eab308">0</b></div>
+<div class="summary-item">🧾 إلك مصاري عند الناس<b id="sumOwedToMe" style="color:#f97316">0</b></div>
+<div class="summary-item">🧾 عليك مصاري للناس<b id="sumOwedByMe" style="color:#ef4444">0</b></div>
+<div class="summary-item">📦 عدد البيعات<b id="sumCount">0 / 0</b></div>
+</div>
+<p style="font-size:.8rem;color:#94a3b8;line-height:1.6;margin-bottom:10px">الربح بيتحسب تلقائياً عند مطابقة اسم الجهاز مع سجل الشراء، والمبالغ المتبقية بتتجمع من خانة "المبلغ المتبقي" بالتقسيط.</p>
+<div id="saleForm" style="background:#fef3c7;padding:14px;border-radius:14px;border:1px solid #eab308;">
+<h3 style="color:#0f172a;margin-bottom:8px">📒 تسجيل بيع جديد</h3>
+<input id="saleDevice" data-device-id="" placeholder="اسم الجهاز المباع: مثلا Note 10S" style="background:#fff;color:#0f172a">
+<input id="saleBuyer" placeholder="اسم المشتري: مثلا أحمد" style="background:#fff;color:#0f172a">
+<div class="row2"><input id="salePhone" placeholder="رقم المشتري: 09xxxxxxxx" style="background:#fff;color:#0f172a"><input id="saleDate" type="date" style="background:#fff;color:#0f172a"></div>
+<div class="row2"><select id="saleType" style="background:#fff;color:#0f172a"><option value="كاش">💵 كاش</option><option value="تقسيط">📅 تقسيط</option></select><input id="salePrice" placeholder="سعر البيع: مثلا 150" style="background:#fff;color:#0f172a"></div>
+<div class="row2"><input id="saleRemaining" placeholder="المبلغ المتبقي عليه: مثلا 50 (إذا تقسيط)" style="background:#fff;color:#0f172a"><input id="saleDueDate" type="date" style="background:#fff;color:#0f172a"></div>
+<p style="color:#0f172a;font-size:.8rem;margin:-5px 0 8px">↑ تاريخ الدفع / الاستحقاق - متى لازم يدفع الباقي؟</p>
+<textarea id="saleNotes" placeholder="تفاصيل الاتفاق ومعلومات الشخص..." style="background:#fff;color:#0f172a"></textarea>
+<button class="btn" style="background:#0f172a;color:#fff;width:100%" onclick="addSale()">تسجيل البيع ✅</button>
+</div>
+<div id="buyForm" style="background:#e0f2fe;padding:14px;border-radius:14px;border:1px solid #00b4d8;display:none;">
+<h3 style="color:#0f172a;margin-bottom:8px">🛒 تسجيل شراء جديد</h3>
+<input id="buyDevice" placeholder="اسم الجهاز اللي اشتريتو: مثلا Galaxy A52" style="background:#fff;color:#0f172a">
+<input id="buySeller" placeholder="اسم البائع / من مين اشتريت: مثلا أبو محمد" style="background:#fff;color:#0f172a">
+<div class="row2"><input id="buyPhone" placeholder="رقم البائع: 09xxxxxxxx" style="background:#fff;color:#0f172a"><input id="buyDate" type="date" style="background:#fff;color:#0f172a"></div>
+<div class="row2"><select id="buyType" style="background:#fff;color:#0f172a"><option value="كاش">💵 كاش</option><option value="تقسيط">📅 تقسيط</option></select><input id="buyPrice" placeholder="سعر الشراء: مثلا 100" style="background:#fff;color:#0f172a"></div>
+<div class="row2"><input id="buyRemaining" placeholder="المبلغ المتبقي عليك: مثلا 30" style="background:#fff;color:#0f172a"><input id="buyDueDate" type="date" style="background:#fff;color:#0f172a"></div>
+<p style="color:#0f172a;font-size:.8rem;margin:-5px 0 8px">↑ تاريخ الدفع - متى لازم تدفع الباقي؟</p>
+<textarea id="buyNotes" placeholder="تفاصيل الاتفاق ومعلومات البائع..." style="background:#fff;color:#0f172a"></textarea>
+<button class="btn" style="background:#0f172a;color:#fff;width:100%" onclick="addBuy()">تسجيل الشراء ✅</button>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px">
+<h3 id="ledgerTitle">📋 سجل المبيعات (<span id="ledgerCount">0</span>)</h3>
+<input id="ledgerSearch" placeholder="🔍 ابحث..." oninput="renderLedger()" style="width:50%;padding:8px;border-radius:20px;background:#0f172a;color:#fff;border:1px solid rgba(255,255,255,.15);outline:none;font-size:.85rem">
+</div>
+<div id="ledgerList"></div>
+<button class="btn btn-gray" onclick="clearLedger()" style="width:100%;margin-top:5px">مسح السجل الحالي 🗑️</button>
+<div style="background:#fef3c7;padding:14px;border-radius:12px;margin-top:20px;border:1px solid #eab308;">
+<h3 style="color:#0f172a;margin-bottom:8px">🚀 نشر التعديلات للكل</h3>
+<p style="color:#0f172a;font-size:.9rem;line-height:1.7">بعد الإضافة، كبس هاد الزر وحمّل الملف الجديد وارفعو بدل القديم. (الدفاتر بيضلو عندك بس وما بينشرو)</p>
+<button class="btn" style="background:#0f172a;color:#fff;width:100%;margin-top:10px" onclick="downloadUpdatedHTML()">تحميل الملف المحدّث للنشر 📥</button>
+</div>
 <button class="btn btn-gray" style="width:100%;margin-top:10px" onclick="closeAdmin()">إغلاق</button>
 </div>
 </div>
 </div>
-
-<footer>منصة البتول - حمص - المخرم الفوقاني</footer>
-
+<footer>منصة البتول - معرض جوالات / المخرم الفوقاني - واتساب 0930688067</footer>
 <script>
-// --- التاريخ الحقيقي التلقائي ---
-function updateRealDate() {
-  let options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
-  let today = new Date().toLocaleDateString('ar-SY', options);
-  document.getElementById('realDate').innerText = "تاريخ التحديث: " + today;
-}
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function num(v){ let n=parseFloat(String(v||'').replace(/[^0-9.\-]/g,'')); return isNaN(n)?0:n; }
+function makeId(){ return 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,7); }
+function ensureDeviceIds(list){ return (list||[]).map((d,i)=>{ if(!d.id) d.id='d_mig_'+i+'_'+Date.now().toString(36); if(d.brand==="XIAOMI") d.brand="REDMI"; if(!d.condition) d.condition="جديد"; if(!d.img) d.img=""; if(!d.storage) d.storage=""; if(!d.ram) d.ram=""; return d; }); }
+function updateRealDate(){ let o={year:'numeric',month:'long',day:'numeric',weekday:'long'}; document.getElementById('realDate').innerText="تاريخ التحديث: "+new Date().toLocaleDateString('ar-SY',o); }
 updateRealDate();
-
-// --- نظام الإعلانات ---
-let adData = JSON.parse(localStorage.getItem('batoul_announcement') || '{"active": false, "text": ""}');
-function checkAnnouncement() {
-  let banner = document.getElementById('announcementDisplay');
-  if(adData.active && adData.text.trim() !== "") {
-    banner.innerText = adData.text;
-    banner.style.display = 'block';
-  } else {
-    banner.style.display = 'none';
-  }
-}
-function saveAnnouncement() {
-  let text = document.getElementById('adText').value.trim();
-  if(!text) { alert('الرجاء كتابة نص الإعلان'); return; }
-  adData = { active: true, text: text };
-  localStorage.setItem('batoul_announcement', JSON.stringify(adData));
-  checkAnnouncement();
-  alert('تم نشر الإعلان بنجاح في الواجهة 📢');
-}
-function hideAnnouncement() {
-  adData = { active: false, text: "" };
-  localStorage.setItem('batoul_announcement', JSON.stringify(adData));
-  document.getElementById('adText').value = "";
-  checkAnnouncement();
-  alert('تم إيقاف الإعلان وإخفاؤه ❌');
-}
+let adData=JSON.parse(localStorage.getItem('batoul_announcement')||'{"active":false,"text":""}');
+function checkAnnouncement(){ let b=document.getElementById('announcementDisplay'); if(adData.active && adData.text.trim()!==""){ b.innerText=adData.text; b.style.display='block'; } else{ b.style.display='none'; } }
+function saveAnnouncement(){ let t=document.getElementById('adText').value.trim(); if(!t){ alert('الرجاء كتابة نص الإعلان'); return; } adData={active:true,text:t}; localStorage.setItem('batoul_announcement',JSON.stringify(adData)); checkAnnouncement(); alert('تم نشر الإعلان بنجاح 📢'); }
+function hideAnnouncement(){ adData={active:false,text:""}; localStorage.setItem('batoul_announcement',JSON.stringify(adData)); document.getElementById('adText').value=""; checkAnnouncement(); alert('تم إيقاف الإعلان ❌'); }
 checkAnnouncement();
-
-// --- كلمة المرور المخزنة ---
-let currentPassword = localStorage.getItem('batoul_password') || '12345';
-function changePassword() {
-  let np = document.getElementById('newAdminPass').value.trim();
-  if(!np){ alert('الرجاء إدخال كلمة المرور الجديدة'); return; }
-  localStorage.setItem('batoul_password', np);
-  currentPassword = np;
-  document.getElementById('newAdminPass').value = '';
-  alert('تم تغيير كلمة المرور بنجاح ✅');
-}
-
-// --- نظام عداد المشاهدات الحقيقي ---
-let viewSettings = JSON.parse(localStorage.getItem('batoul_views_settings') || '{"active": false, "count": 1250}');
-
-function checkViewsStatus() {
-  let container = document.getElementById('viewsContainer');
-  let statusLabel = document.getElementById('statusLabel');
-  let toggleBtn = document.getElementById('toggleViewsBtn');
-
-  if(viewSettings.active) {
-    container.style.display = 'block';
-    statusLabel.innerText = "يعمل";
-    statusLabel.style.color = "#22c55e";
-    toggleBtn.innerText = "إقاف العدّاد";
-    toggleBtn.className = "btn btn-red";
-    document.getElementById('viewsCounterText').innerText = "👀 عدد المشاهدات: " + viewSettings.count;
-  } else {
-    container.style.display = 'none';
-    statusLabel.innerText = "متوقف";
-    statusLabel.style.color = "#ef4444";
-    toggleBtn.innerText = "تشغيل العدّاد";
-    toggleBtn.className = "btn btn-green";
-  }
-}
-
-function toggleViews() {
-  viewSettings.active = !viewSettings.active;
-  if(viewSettings.active && !sessionStorage.getItem('counted_view')) {
-    viewSettings.count++;
-    sessionStorage.setItem('counted_view', 'true');
-  }
-  localStorage.setItem('batoul_views_settings', JSON.stringify(viewSettings));
-  checkViewsStatus();
-}
-
-if(viewSettings.active && !sessionStorage.getItem('counted_view')) {
-  viewSettings.count++;
-  sessionStorage.setItem('counted_view', 'true');
-  localStorage.setItem('batoul_views_settings', JSON.stringify(viewSettings));
-}
+let currentPassword=localStorage.getItem('batoul_password')||'12345';
+function changePassword(){ let np=document.getElementById('newAdminPass').value.trim(); if(!np){ alert('الرجاء إدخال كلمة المرور الجديدة'); return; } localStorage.setItem('batoul_password',np); currentPassword=np; document.getElementById('newAdminPass').value=''; alert('تم تغيير كلمة المرور ✅'); }
+let viewSettings=JSON.parse(localStorage.getItem('batoul_views_settings')||'{"active":false,"count":1250}');
+function checkViewsStatus(){ let c=document.getElementById('viewsContainer'),s=document.getElementById('statusLabel'),t=document.getElementById('toggleViewsBtn'); if(viewSettings.active){ c.style.display='block'; s.innerText="يعمل"; s.style.color="#22c55e"; t.innerText="إيقاف العدّاد"; t.className="btn btn-red"; document.getElementById('viewsCounterText').innerText="👀 عدد المشاهدات: "+viewSettings.count; }else{ c.style.display='none'; s.innerText="متوقف"; s.style.color="#ef4444"; t.innerText="تشغيل العدّاد"; t.className="btn btn-green"; } }
+function toggleViews(){ viewSettings.active=!viewSettings.active; if(viewSettings.active && !sessionStorage.getItem('counted_view')){ viewSettings.count++; sessionStorage.setItem('counted_view','true'); } localStorage.setItem('batoul_views_settings',JSON.stringify(viewSettings)); checkViewsStatus(); }
+if(viewSettings.active && !sessionStorage.getItem('counted_view')){ viewSettings.count++; sessionStorage.setItem('counted_view','true'); localStorage.setItem('batoul_views_settings',JSON.stringify(viewSettings)); }
 checkViewsStatus();
-
-// --- بيانات الأجهزة ---
-let defaultDevices=[
-{condition:"جديد", brand:"INFINIX", cat:"اقتصادية - Smart", name:"Smart 20E 4/64GB", price:125},
-{condition:"جديد", brand:"INFINIX", cat:"متوسطة - Hot", name:"Hot 60 Pro 8/256GB", price:230},
-{condition:"جديد", brand:"XIAOMI", cat:"Redmi Note", name:"Note 15 8/256GB", price:237},
-{condition:"جديد", brand:"POCO", cat:"أداء - Poco", name:"Poco X8 Pro 12/256GB", price:438},
-{condition:"جديد", brand:"SAMSUNG", cat:"فلاجشيب", name:"Galaxy S24 Ultra 12/256GB", price:980},
-{condition:"جديد", brand:"SAMSUNG", cat:"متوسطة", name:"Galaxy A55 8/256GB", price:390},
-{condition:"جديد", brand:"APPLE", cat:"آيفون", name:"iPhone 15 Pro Max 256GB", price:1150},
-{condition:"جديد", brand:"HONOR", cat:"متوسطة", name:"Honor 90 8/256GB", price:310},
-{condition:"جديد", brand:"TECNO", cat:"اقتصادية", name:"Spark 20 Pro 8/256GB", price:175},
-{condition:"جديد", brand:"ONEPLUS", cat:"رائدة", name:"OnePlus 12 16/512GB", price:720}
-];
-
-let allDevices = JSON.parse(localStorage.getItem('batoul_devices') || 'null');
-if(!allDevices || allDevices.length === 0) {
-  allDevices = defaultDevices;
-  localStorage.setItem('batoul_devices', JSON.stringify(allDevices));
-} else {
-  allDevices.forEach(d => { if(!d.condition) d.condition = "جديد"; });
-}
-
-function save(){ localStorage.setItem('batoul_devices', JSON.stringify(allDevices)); }
-let currentCondition='جديد', currentBrand='الكل', currentCat='الكل';
-
-function setCondition(cond, btn){
-  currentCondition = cond;
-  currentCat = 'الكل';
-  document.querySelectorAll('.main-condition-filters button').forEach(x=>x.classList.remove('active'));
-  btn.classList.add('active');
-  renderCats();
-  render();
-}
-
-function setBrand(b,btn){ 
-  currentBrand=b; 
-  currentCat='الكل'; 
-  document.querySelectorAll('#brandFilters button').forEach(x=>x.classList.remove('active')); 
-  btn.classList.add('active'); 
-  renderCats(); 
-  render(); 
-}
-
-function renderCats(){ 
-  let cats=[...new Set(allDevices.filter(d=>(d.condition===currentCondition) && (currentBrand==='الكل'||d.brand===currentBrand)).map(d=>d.cat))]; 
-  let html=`<button class="${currentCat==='الكل'?'active':''}" onclick="setCat('الكل',this)">الكل</button>`; 
-  cats.forEach(c=>{ html+=`<button class="${currentCat===c?'active':''}" onclick="setCat('${c}',this)">${c}</button>` }); 
-  document.getElementById('catFilters').innerHTML=html; 
-}
-
-function setCat(c,btn){ 
-  currentCat=c; 
-  document.querySelectorAll('#catFilters button').forEach(x=>x.classList.remove('active')); 
-  btn.classList.add('active'); 
-  render(); 
-}
-
-function render(){
-  let query = document.getElementById('searchInput').value.toLowerCase().trim();
-  let list = allDevices.filter(d=>{
-    let matchCondition = (d.condition === currentCondition);
-    let matchBrand = (currentBrand==='الكل'||d.brand===currentBrand);
-    let matchCat = (currentCat==='الكل'||d.cat===currentCat);
-    let matchSearch = d.name.toLowerCase().includes(query) || d.brand.toLowerCase().includes(query) || d.cat.toLowerCase().includes(query);
-    return matchCondition && matchBrand && matchCat && matchSearch;
-  });
-  if(list.length===0){ 
-    document.getElementById('storeGrid').innerHTML=`<p style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:20px">لا يوجد أجهزة تطابق البحث.</p>`; 
-    return; 
-  }
-  document.getElementById('storeGrid').innerHTML=list.map(d=>{
-    let condClass = d.condition === 'مستعمل' ? 'cond-used' : 'cond-new';
-    let condText = d.condition === 'مستعمل' ? 'مستعمل' : 'جديد';
-    return `<div class="card">
-      <span class="condition-tag ${condClass}">${condText}</span>
-      <span class="brand-tag">${d.brand}</span>
-      <h3>${d.name}</h3>
-      <div class="price">${d.price}$</div>
-      <span class="badge">${d.cat}</span>
-    </div>`;
-  }).join('');
-}
-
-function openAdmin(){ 
-  document.getElementById('adminModal').style.display='flex'; 
-  if(adData.active) { document.getElementById('adText').value = adData.text; }
-}
+let tempImage="";
+function previewImage(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ let img=new Image(); img.onload=function(){ let cv=document.createElement('canvas'); let maxW=800; let sc=Math.min(1,maxW/img.width); cv.width=img.width*sc; cv.height=img.height*sc; cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); tempImage=cv.toDataURL('image/jpeg',0.85); let p=document.getElementById('imgPreview'); p.src=tempImage; p.style.display='block'; }; img.src=e.target.result; }; r.readAsDataURL(f); }
+let defaultDevices=[ {id:"d_1",condition:"جديد",brand:"INFINIX",name:"Smart 20E",storage:"64GB",ram:"4GB",img:""}, {id:"d_2",condition:"جديد",brand:"INFINIX",name:"Hot 60 Pro",storage:"256GB",ram:"8GB",img:""}, {id:"d_3",condition:"جديد",brand:"REDMI",name:"Note 15",storage:"256GB",ram:"8GB",img:""}, {id:"d_4",condition:"جديد",brand:"SAMSUNG",name:"Galaxy S24 Ultra",storage:"256GB",ram:"12GB",img:""}, {id:"d_5",condition:"جديد",brand:"SAMSUNG",name:"Galaxy A55",storage:"256GB",ram:"8GB",img:""}, {id:"d_6",condition:"جديد",brand:"HONOR",name:"Honor 90",storage:"256GB",ram:"8GB",img:""}, {id:"d_7",condition:"مستعمل",brand:"SAMSUNG",name:"Galaxy A52 مستعمل",storage:"128GB",ram:"8GB",img:""}, {id:"d_8",condition:"مستعمل",brand:"INFINIX",name:"Hot 50 مستعمل",storage:"128GB",ram:"8GB",img:""} ];
+let allDevices=JSON.parse(localStorage.getItem('batoul_devices')||'null');
+if(!allDevices || allDevices.length===0){ allDevices=defaultDevices.map(x=>({...x})); localStorage.setItem('batoul_devices',JSON.stringify(allDevices)); }else{ allDevices=ensureDeviceIds(allDevices.filter(d=>["INFINIX","SAMSUNG","REDMI","HONOR"].includes(d.brand)||d.brand==="XIAOMI")); }
+function save(){ localStorage.setItem('batoul_devices',JSON.stringify(allDevices)); }
+let currentCondition='جديد', currentBrand='الكل';
+function setCondition(c,btn){ currentCondition=c; currentBrand='الكل'; document.querySelectorAll('.main-condition-filters button').forEach(x=>x.classList.remove('active')); btn.classList.add('active'); document.querySelectorAll('#brandFilters button').forEach((x,i)=>x.classList.toggle('active',i===0)); render(); }
+function setBrand(b,btn){ currentBrand=b; document.querySelectorAll('#brandFilters button').forEach(x=>x.classList.remove('active')); btn.classList.add('active'); render(); }
+function fmt(v){ v=String(v||'').trim(); if(!v)return''; if(/^\d+$/.test(v))return v+'GB'; return v; }
+function specText(d){ let s=fmt(d.storage),r=fmt(d.ram); if(s&&r)return s+' - '+r+' رام'; if(s)return s; if(r)return r+' رام'; return''; }
+const WA_NUMBER="963930688067";
+function waLink(d){ let m="مرحبا منصة البتول، بدي استفسر عن جهاز: "+d.brand+" "+d.name+(specText(d)?" - "+specText(d):"")+" ("+d.condition+")"; return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(m); }
+function render(){ let q=document.getElementById('searchInput').value.toLowerCase().trim(); let list=allDevices.filter(d=>{ return (d.condition===currentCondition) && (currentBrand==='الكل'||d.brand===currentBrand) && (String(d.name).toLowerCase().includes(q) || d.brand.toLowerCase().includes(q) || specText(d).toLowerCase().includes(q)); }); if(list.length===0){ document.getElementById('storeGrid').innerHTML=`<p style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:20px">لا يوجد أجهزة تطابق البحث.</p>`; return; } document.getElementById('storeGrid').innerHTML=list.map(d=>{ let cc=d.condition==='مستعمل'?'cond-used':'cond-new'; let ct=d.condition==='مستعمل'?'مستعمل':'جديد'; let ih=d.img?`<div class="card-img-wrap"><img src="${d.img}" class="card-img" alt="${esc(d.name)}"></div>`:`<div class="card-noimg">📱</div>`; let sp=specText(d); return `<div class="card"><span class="condition-tag ${cc}">${ct}</span>${ih}<span class="brand-tag">${esc(d.brand)}</span><h3>${esc(d.name)}</h3>${sp?`<span class="spec-badge">💾 ${esc(sp)}</span>`:''}<a class="wa-btn" href="${waLink(d)}" target="_blank" rel="noopener">💬 واتساب للتواصل</a></div>`; }).join(''); }
+function openAdmin(){ document.getElementById('adminModal').style.display='flex'; if(adData.active){ document.getElementById('adText').value=adData.text; } let t=new Date().toISOString().split('T')[0]; if(document.getElementById('saleDate') && !document.getElementById('saleDate').value) document.getElementById('saleDate').value=t; if(document.getElementById('buyDate') && !document.getElementById('buyDate').value) document.getElementById('buyDate').value=t; renderLedger(); updateSummary(); }
 function closeAdmin(){ document.getElementById('adminModal').style.display='none'; document.getElementById('loginBox').style.display='block'; document.getElementById('adminBox').style.display='none'; document.getElementById('adminPass').value=''; }
-function checkPass(){ 
-  if(document.getElementById('adminPass').value === currentPassword){ 
-    document.getElementById('loginBox').style.display='none'; 
-    document.getElementById('adminBox').style.display='block'; 
-    renderAdmin(); 
-  } else { 
-    alert('كلمة المرور غلط!'); 
-  } 
-}
-
-function addDevice(){ 
-  let cond=document.getElementById('newCondition').value;
-  let b=document.getElementById('newBrand').value; 
-  let c=document.getElementById('newCat').value.trim(); 
-  let n=document.getElementById('newName').value.trim(); 
-  let p=parseFloat(document.getElementById('newPrice').value); 
-  if(!b||!c||!n||!p){ alert('عبي كل الحقول'); return; } 
-  allDevices.push({condition:cond, brand:b, cat:c, name:n, price:p}); 
-  save(); 
-  renderCats(); 
-  render(); 
-  renderAdmin(); 
-  alert('تمت الإضافة ✅'); 
-  document.getElementById('newCat').value=''; 
-  document.getElementById('newName').value=''; 
-  document.getElementById('newPrice').value=''; 
-}
-
-function renderAdmin(){ 
-  document.getElementById('adminList').innerHTML=allDevices.map((d,i)=>`<div class="admin-item"><span><b>[${d.condition}]</b> <b>${d.brand}</b> - ${d.name} - <b style="color:#00b4d8">${d.price}$</b></span><div style="display:flex;gap:6px"><button class="btn btn-green" onclick="editDevice(${i})">تعديل</button><button class="btn btn-red" onclick="delDevice(${i})">حذف</button></div></div>`).join(''); 
-}
-
-function editDevice(i){
-  let d = allDevices[i];
-  let nn = prompt('تعديل اسم الجهاز:', d.name);
-  let np = prompt('تعديل السعر بالدولار:', d.price);
-  if(nn !== null && np !== null) {
-    allDevices[i].name = nn.trim();
-    allDevices[i].price = parseFloat(np);
-    save();
-    render();
-    renderAdmin();
-    alert('تم التعديل بنجاح ✅');
-  }
-}
-
-function delDevice(i){ 
-  if(confirm('متأكد بدك تحذف '+allDevices[i].name+' ؟')){ allDevices.splice(i,1); save(); renderCats(); render(); renderAdmin(); } 
-}
-
-renderCats(); 
+function checkPass(){ if(document.getElementById('adminPass').value===currentPassword){ document.getElementById('loginBox').style.display='none'; document.getElementById('adminBox').style.display='block'; renderAdmin(); renderLedger(); updateSummary(); }else{ alert('كلمة المرور غلط!'); } }
+function addDevice(){ let cond=document.getElementById('newCondition').value; let b=document.getElementById('newBrand').value; let n=document.getElementById('newName').value.trim(); let st=document.getElementById('newStorage').value.trim(); let rm=document.getElementById('newRam').value.trim(); if(!b||!n){ alert('عبي اسم الجهاز على الأقل'); return; } allDevices.push({id:makeId(),condition:cond,brand:b,name:n,storage:fmt(st),ram:fmt(rm),img:tempImage||""}); save(); currentCondition=cond; currentBrand='الكل'; document.querySelectorAll('.main-condition-filters button').forEach(x=>x.classList.remove('active')); document.querySelectorAll('.main-condition-filters button').forEach(x=>{ if((cond==='جديد'&&x.innerText.includes('جديد'))||(cond==='مستعمل'&&x.innerText.includes('مستعمل'))) x.classList.add('active'); }); document.querySelectorAll('#brandFilters button').forEach((x,i)=>x.classList.toggle('active',i===0)); render(); renderAdmin(); alert('تمت الإضافة للمعرض ✅'); document.getElementById('newName').value=''; document.getElementById('newStorage').value=''; document.getElementById('newRam').value=''; document.getElementById('newImage').value=''; document.getElementById('imgPreview').style.display='none'; tempImage=""; }
+function renderAdmin(){ document.getElementById('adminList').innerHTML=allDevices.map(d=>`<div class="admin-item"><span style="display:flex;align-items:center;gap:8px">${d.img?`<img src="${d.img}" class="admin-thumb" alt="">`:''}<span><b>[${esc(d.condition)}]</b> <b>${esc(d.brand)}</b> - ${esc(d.name)} - <b style="color:#00b4d8">${esc(specText(d))}</b></span></span><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-green btn-small" onclick="sellThisDevice('${esc(d.id)}')">بيع ✅</button><button class="btn btn-green btn-small" onclick="buyThisDevice('${esc(d.id)}')">شراء 🛒</button><button class="btn btn-green btn-small" onclick="editDevice('${esc(d.id)}')">تعديل</button><button class="btn btn-red btn-small" onclick="delDevice('${esc(d.id)}')">حذف</button></div></div>`).join(''); }
+function editDevice(id){ let i=allDevices.findIndex(x=>x.id===id); if(i===-1) return; let d=allDevices[i]; let nn=prompt('تعديل اسم الجهاز:',d.name); let ns=prompt('تعديل الذاكرة:',d.storage||''); let nr=prompt('تعديل الرام:',d.ram||''); if(nn!==null && nn.trim()!==""){ allDevices[i].name=nn.trim(); if(ns!==null) allDevices[i].storage=fmt(ns); if(nr!==null) allDevices[i].ram=fmt(nr); save(); render(); renderAdmin(); alert('تم التعديل ✅'); } }
+function delDevice(id){ let i=allDevices.findIndex(x=>x.id===id); if(i===-1) return; if(confirm('متأكد بدك تحذف '+allDevices[i].name+' ؟')){ allDevices.splice(i,1); save(); render(); renderAdmin(); } }
+function sellThisDevice(id){ let d=allDevices.find(x=>x.id===id); if(!d) return; switchLedger('sale'); let inp=document.getElementById('saleDevice'); inp.value=d.brand+' '+d.name+(specText(d)?' - '+specText(d):''); inp.dataset.deviceId=d.id; document.getElementById('salePrice').value=''; inp.scrollIntoView({behavior:'smooth',block:'center'}); document.getElementById('saleBuyer').focus(); alert('تمام، اسم الجهاز انحط بدفتر المبيعات 👇 كمل معلومات المشتري وكبس تسجيل البيع'); }
+function buyThisDevice(id){ let d=allDevices.find(x=>x.id===id); if(!d) return; switchLedger('buy'); let inp=document.getElementById('buyDevice'); inp.value=d.brand+' '+d.name+(specText(d)?' - '+specText(d):''); inp.scrollIntoView({behavior:'smooth',block:'center'}); document.getElementById('buySeller').focus(); alert('تمام، اسم الجهاز انحط بدفتر الشراء 👇 كمل معلومات البائع وكبس تسجيل الشراء'); }
+let currentLedger='sale';
+let sales=JSON.parse(localStorage.getItem('batoul_sales')||'[]');
+let purchases=JSON.parse(localStorage.getItem('batoul_purchases')||'[]');
+function saveSales(){ localStorage.setItem('batoul_sales',JSON.stringify(sales)); }
+function savePurchases(){ localStorage.setItem('batoul_purchases',JSON.stringify(purchases)); }
+function switchLedger(t){ currentLedger=t; document.getElementById('tabSale').className=t==='sale'?'active-sale':''; document.getElementById('tabBuy').className=t==='buy'?'active-buy':''; document.getElementById('saleForm').style.display=t==='sale'?'block':'none'; document.getElementById('buyForm').style.display=t==='buy'?'block':'none'; renderLedger(); }
+function normalizeModelName(str){ return String(str||'').toLowerCase().split(' - ')[0].replace(/\b(مستعمل|جديد|ram|gb|رام|جيجا)\b/gi,'').replace(/\s+/g,' ').trim(); }
+function findBuyPrice(deviceName){ let target = normalizeModelName(deviceName); if(!target) return 0; for(let p of purchases){ let cand = normalizeModelName(p.device); if(!cand || num(p.price)<=0) continue; if(cand === target || cand.includes(target) || target.includes(cand)){ return num(p.price); } } return 0; }
+function updateSummary(){ let totalSales = sales.reduce((a,s)=>a+num(s.price),0); let totalBuys = purchases.reduce((a,s)=>a+num(s.price),0); let owedToMe = sales.reduce((a,s)=>a+num(s.remaining),0); let owedByMe = purchases.reduce((a,s)=>a+num(s.remaining),0); let profit = 0; sales.forEach(s=>{ let bp = findBuyPrice(s.device); if(bp>0 && num(s.price)>0) profit += (num(s.price)-bp); }); document.getElementById('sumSales').innerText = totalSales; document.getElementById('sumBuys').innerText = totalBuys; document.getElementById('sumProfit').innerText = profit; document.getElementById('sumOwedToMe').innerText = owedToMe; document.getElementById('sumOwedByMe').innerText = owedByMe; document.getElementById('sumCount').innerText = sales.length+' / '+purchases.length; }
+function addSale(){ let deviceInp=document.getElementById('saleDevice'); let device=deviceInp.value.trim(); let buyer=document.getElementById('saleBuyer').value.trim(); let phone=document.getElementById('salePhone').value.trim(); let date=document.getElementById('saleDate').value; let type=document.getElementById('saleType').value; let price=document.getElementById('salePrice').value.trim(); let remaining=document.getElementById('saleRemaining').value.trim(); let dueDate=document.getElementById('saleDueDate').value; let notes=document.getElementById('saleNotes').value.trim(); if(!device||!buyer){ alert('عبي على الأقل اسم الجهاز واسم المشتري'); return; } if(!date) date=new Date().toISOString().split('T')[0]; let linkedId = deviceInp.dataset.deviceId || ''; sales.unshift({device,buyer,phone,date,type,price,remaining,dueDate,notes,created:Date.now()}); saveSales(); renderLedger(); updateSummary(); let idx = linkedId ? allDevices.findIndex(d=>d.id===linkedId) : -1; if(idx === -1){ let normSale = normalizeModelName(device); idx = allDevices.findIndex(d=>{ let normDev = normalizeModelName(d.brand+' '+d.name); return normDev && normSale && (normSale.includes(normDev) || normDev.includes(normSale)); }); } if(idx !== -1){ if(confirm('تم تسجيل البيع ✅\nلقيت هاد الجهاز بالمعرض: '+allDevices[idx].brand+' '+allDevices[idx].name+'\nبدك احذفو من المعرض؟')){ allDevices.splice(idx,1); save(); render(); renderAdmin(); } } alert('تم تسجيل البيع ✅ - '+device+' لـ '+buyer); deviceInp.value=''; deviceInp.dataset.deviceId=''; document.getElementById('saleBuyer').value=''; document.getElementById('salePhone').value=''; document.getElementById('salePrice').value=''; document.getElementById('saleRemaining').value=''; document.getElementById('saleDueDate').value=''; document.getElementById('saleNotes').value=''; document.getElementById('saleDate').value=new Date().toISOString().split('T')[0]; }
+function addBuy(){ let device=document.getElementById('buyDevice').value.trim(); let seller=document.getElementById('buySeller').value.trim(); let phone=document.getElementById('buyPhone').value.trim(); let date=document.getElementById('buyDate').value; let type=document.getElementById('buyType').value; let price=document.getElementById('buyPrice').value.trim(); let remaining=document.getElementById('buyRemaining').value.trim(); let dueDate=document.getElementById('buyDueDate').value; let notes=document.getElementById('buyNotes').value.trim(); if(!device||!seller){ alert('عبي على الأقل اسم الجهاز واسم البائع'); return; } if(!date) date=new Date().toISOString().split('T')[0]; purchases.unshift({device,seller,phone,date,type,price,remaining,dueDate,notes,created:Date.now()}); savePurchases(); renderLedger(); updateSummary(); alert('تم تسجيل الشراء ✅ - '+device+' من '+seller); document.getElementById('buyDevice').value=''; document.getElementById('buySeller').value=''; document.getElementById('buyPhone').value=''; document.getElementById('buyPrice').value=''; document.getElementById('buyRemaining').value=''; document.getElementById('buyDueDate').value=''; document.getElementById('buyNotes').value=''; document.getElementById('buyDate').value=new Date().toISOString().split('T')[0]; }
+function waFor(phone){ if(!phone) return ''; let clean=String(phone).replace(/[^0-9]/g,''); if(clean.startsWith('0')) clean='963'+clean.slice(1); return ` <a href="https://wa.me/${clean}" target="_blank" rel="noopener" style="color:#25D366;text-decoration:none">واتساب</a>`; }
+function renderLedger(){ let q=(document.getElementById('ledgerSearch')?.value||'').toLowerCase().trim(); let box=document.getElementById('ledgerList'); if(!box) return; updateSummary(); if(currentLedger==='sale'){ document.getElementById('ledgerTitle').innerHTML=`📋 سجل المبيعات (<span id="ledgerCount">${sales.length}</span>)`; let list=sales.filter(s=>(s.device+' '+s.buyer+' '+s.phone+' '+(s.notes||'')).toLowerCase().includes(q)); if(list.length===0){ box.innerHTML=`<p style="text-align:center;color:#94a3b8;padding:12px">ما في مبيعات مسجلة بعد.</p>`; return; } box.innerHTML=list.map(s=>{ let ri=sales.indexOf(s); let isInst=s.type==='تقسيط'; let bp=findBuyPrice(s.device); let profitHtml=''; if(bp>0 && num(s.price)>0){ let pr=num(s.price)-bp; profitHtml=`<br>📈 الربح: <b style="color:${pr>=0?'#22c55e':'#ef4444'}">${pr}</b> <span style="color:#94a3b8">(اشتريتو ${bp} - بعتو ${num(s.price)})</span>`; } let remHtml=''; if(num(s.remaining)>0){ remHtml=`<br>🧾 <b style="color:#f97316">باقي عليه: ${esc(s.remaining)}</b> ${s.dueDate?` - يدفع قبل: <b>${esc(s.dueDate)}</b>`:''} ${waFor(s.phone)}`; } return `<div class="sale-card ${isInst?'installment':''}"><div style="display:flex;justify-content:space-between;gap:8px"><b>📱 ${esc(s.device)}</b><span class="sale-tag ${isInst?'tag-inst':'tag-cash'}">${esc(s.type)}</span></div><div style="margin-top:7px;line-height:1.8;font-size:.9rem">👤 بعت لـ: <b>${esc(s.buyer)}</b> ${s.phone?` - 📞 ${esc(s.phone)}${waFor(s.phone)}`:''}<br>📅 التاريخ: ${esc(s.date)}<br>${s.price?`💰 سعر البيع: <b>${esc(s.price)}</b>`:''}${profitHtml}${remHtml}<br>${s.notes?`📝 ${esc(s.notes)}`:''}</div><button class="btn btn-red btn-small" style="margin-top:8px" onclick="delSale(${ri})">حذف هاد البيع</button></div>`; }).join(''); }else{ document.getElementById('ledgerTitle').innerHTML=`📋 سجل الشراء (<span id="ledgerCount">${purchases.length}</span>)`; let list=purchases.filter(s=>(s.device+' '+s.seller+' '+s.phone+' '+(s.notes||'')).toLowerCase().includes(q)); if(list.length===0){ box.innerHTML=`<p style="text-align:center;color:#94a3b8;padding:12px">ما في مشتريات مسجلة بعد.</p>`; return; } box.innerHTML=list.map(s=>{ let ri=purchases.indexOf(s); let isInst=s.type==='تقسيط'; let remHtml=''; if(num(s.remaining)>0){ remHtml=`<br>🧾 <b style="color:#ef4444">باقي عليك: ${esc(s.remaining)}</b> ${s.dueDate?` - تدفع قبل: <b>${esc(s.dueDate)}</b>`:''} ${waFor(s.phone)}`; } return `<div class="buy-card ${isInst?'installment':''}"><div style="display:flex;justify-content:space-between;gap:8px"><b>📱 ${esc(s.device)}</b><span class="sale-tag ${isInst?'tag-inst':'tag-buy'}">${isInst?'تقسيط':'كاش - شراء'}</span></div><div style="margin-top:7px;line-height:1.8;font-size:.9rem">👤 اشتريت من: <b>${esc(s.seller)}</b> ${s.phone?` - 📞 ${esc(s.phone)}${waFor(s.phone)}`:''}<br>📅 التاريخ: ${esc(s.date)}<br>${s.price?`💰 سعر الشراء: <b>${esc(s.price)}</b>`:''}${remHtml}<br>${s.notes?`📝 ${esc(s.notes)}`:''}</div><button class="btn btn-red btn-small" style="margin-top:8px" onclick="delBuy(${ri})">حذف هاد الشراء</button></div>`; }).join(''); } }
+function delSale(i){ if(confirm('متأكد بدك تحذف هاد البيع؟')){ sales.splice(i,1); saveSales(); renderLedger(); } }
+function delBuy(i){ if(confirm('متأكد بدك تحذف هاد الشراء؟')){ purchases.splice(i,1); savePurchases(); renderLedger(); } }
+function clearLedger(){ if(currentLedger==='sale'){ if(confirm('متأكد بدك تمسح كل دفتر المبيعات؟')){ sales=[]; saveSales(); renderLedger(); } }else{ if(confirm('متأكد بدك تمسح كل دفتر الشراء؟')){ purchases=[]; savePurchases(); renderLedger(); } } }
+function exportBackup(){ let data={version:2,exportedAt:new Date().toISOString(),devices:allDevices,sales:sales,purchases:purchases,announcement:adData,views:viewSettings}; let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='batoul-backup-'+new Date().toISOString().split('T')[0]+'.json'; a.click(); alert('تم تصدير النسخة ✅ احفظ هاد الملف عندك بمكان آمن، واتساب أو غوغل درايف'); }
+function importBackup(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ try{ let data=JSON.parse(e.target.result); if(!data.devices && !data.sales && !data.purchases){ alert('هاد الملف مو نسخة صحيحة'); return; } if(!confirm('متأكد بدك ترجع هاي النسخة؟ رح تستبدل كل البيانات الحالية')) return; if(data.devices) allDevices=ensureDeviceIds(data.devices); if(data.sales) sales=data.sales; if(data.purchases) purchases=data.purchases; if(data.announcement) adData=data.announcement; if(data.views) viewSettings=data.views; localStorage.setItem('batoul_devices',JSON.stringify(allDevices)); saveSales(); savePurchases(); localStorage.setItem('batoul_announcement',JSON.stringify(adData)); localStorage.setItem('batoul_views_settings',JSON.stringify(viewSettings)); checkAnnouncement(); checkViewsStatus(); render(); renderAdmin(); renderLedger(); alert('تم استرجاع النسخة بنجاح ✅ كل شي رجع'); }catch(err){ alert('الملف مو صحيح، جرب ملف نسخة تاني'); } }; r.readAsText(f); input.value=''; }
+function downloadUpdatedHTML(){ document.getElementById('adminModal').style.display='none'; let html=document.documentElement.outerHTML; let newList=JSON.stringify(allDevices); html=html.replace(/let defaultDevices=\[[\s\S]*?\];/m,'let defaultDevices='+newList+';'); html=html.replace('style="display: flex;"','style="display: none;"'); let blob=new Blob(['<!DOCTYPE html>\n'+html],{type:'text/html'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='batoul-updated.html'; a.click(); setTimeout(()=>{ document.getElementById('adminModal').style.display='flex'; },300); alert('تم تحميل الملف المحدّث ✅ ارفع هاد الملف بدل القديم - الدفاتر بيضلو محفوظين عندك بس، لا تنسى تصدير نسخة احتياطية كمان'); }
 render();
 </script>
 </body>
