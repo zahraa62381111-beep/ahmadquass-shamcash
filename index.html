@@ -215,9 +215,25 @@ checkViewsStatus();
 let tempImage="";
 function previewImage(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ let img=new Image(); img.onload=function(){ let cv=document.createElement('canvas'); let maxW=800; let sc=Math.min(1,maxW/img.width); cv.width=img.width*sc; cv.height=img.height*sc; cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); tempImage=cv.toDataURL('image/jpeg',0.85); let p=document.getElementById('imgPreview'); p.src=tempImage; p.style.display='block'; }; img.src=e.target.result; }; r.readAsDataURL(f); }
 let defaultDevices=[ {id:"d_1",condition:"جديد",brand:"INFINIX",name:"Smart 20E",storage:"64GB",ram:"4GB",img:""}, {id:"d_2",condition:"جديد",brand:"INFINIX",name:"Hot 60 Pro",storage:"256GB",ram:"8GB",img:""}, {id:"d_3",condition:"جديد",brand:"REDMI",name:"Note 15",storage:"256GB",ram:"8GB",img:""}, {id:"d_4",condition:"جديد",brand:"SAMSUNG",name:"Galaxy S24 Ultra",storage:"256GB",ram:"12GB",img:""}, {id:"d_5",condition:"جديد",brand:"SAMSUNG",name:"Galaxy A55",storage:"256GB",ram:"8GB",img:""}, {id:"d_6",condition:"جديد",brand:"HONOR",name:"Honor 90",storage:"256GB",ram:"8GB",img:""}, {id:"d_7",condition:"مستعمل",brand:"SAMSUNG",name:"Galaxy A52 مستعمل",storage:"128GB",ram:"8GB",img:""}, {id:"d_8",condition:"مستعمل",brand:"INFINIX",name:"Hot 50 مستعمل",storage:"128GB",ram:"8GB",img:""} ];
-let allDevices=JSON.parse(localStorage.getItem('batoul_devices')||'null');
-if(!allDevices || allDevices.length===0){ allDevices=defaultDevices.map(x=>({...x})); localStorage.setItem('batoul_devices',JSON.stringify(allDevices)); }else{ allDevices=ensureDeviceIds(allDevices.filter(d=>["INFINIX","SAMSUNG","REDMI","HONOR"].includes(d.brand)||d.brand==="XIAOMI")); }
-function save(){ localStorage.setItem('batoul_devices',JSON.stringify(allDevices)); }
+let isInitialized = localStorage.getItem('batoul_devices_initialized') === '1';
+let rawDevices = localStorage.getItem('batoul_devices');
+let allDevices;
+if(!isInitialized || rawDevices === null){
+  allDevices = defaultDevices.map(x=>({...x}));
+  localStorage.setItem('batoul_devices', JSON.stringify(allDevices));
+  localStorage.setItem('batoul_devices_initialized', '1');
+}else{
+  try{
+    let parsed = JSON.parse(rawDevices || '[]');
+    allDevices = ensureDeviceIds(Array.isArray(parsed) ? parsed.filter(d=>["INFINIX","SAMSUNG","REDMI","HONOR"].includes(d.brand)||d.brand==="XIAOMI") : []);
+  }catch(e){
+    allDevices = [];
+  }
+}
+function save(){
+  localStorage.setItem('batoul_devices', JSON.stringify(allDevices));
+  localStorage.setItem('batoul_devices_initialized', '1');
+}
 function saveAllChanges(){
   let adInput=document.getElementById('adText');
   if(adInput && adInput.value.trim()!==""){
@@ -270,7 +286,7 @@ function delSale(i){ if(confirm('متأكد بدك تحذف هاد البيع؟'
 function delBuy(i){ if(confirm('متأكد بدك تحذف هاد الشراء؟')){ purchases.splice(i,1); savePurchases(); renderLedger(); } }
 function clearLedger(){ if(currentLedger==='sale'){ if(confirm('متأكد بدك تمسح كل دفتر المبيعات؟')){ sales=[]; saveSales(); renderLedger(); } }else{ if(confirm('متأكد بدك تمسح كل دفتر الشراء؟')){ purchases=[]; savePurchases(); renderLedger(); } } }
 function exportBackup(){ let data={version:2,exportedAt:new Date().toISOString(),devices:allDevices,sales:sales,purchases:purchases,announcement:adData,views:viewSettings}; let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='batoul-backup-'+new Date().toISOString().split('T')[0]+'.json'; a.click(); alert('تم تصدير النسخة ✅ احفظ هاد الملف عندك بمكان آمن، واتساب أو غوغل درايف'); }
-function importBackup(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ try{ let data=JSON.parse(e.target.result); if(!data.devices && !data.sales && !data.purchases){ alert('هاد الملف مو نسخة صحيحة'); return; } if(!confirm('متأكد بدك ترجع هاي النسخة؟ رح تستبدل كل البيانات الحالية')) return; if(data.devices) allDevices=ensureDeviceIds(data.devices); if(data.sales) sales=data.sales; if(data.purchases) purchases=data.purchases; if(data.announcement) adData=data.announcement; if(data.views) viewSettings=data.views; localStorage.setItem('batoul_devices',JSON.stringify(allDevices)); saveSales(); savePurchases(); localStorage.setItem('batoul_announcement',JSON.stringify(adData)); localStorage.setItem('batoul_views_settings',JSON.stringify(viewSettings)); checkAnnouncement(); checkViewsStatus(); render(); renderAdmin(); renderLedger(); alert('تم استرجاع النسخة بنجاح ✅ كل شي رجع'); }catch(err){ alert('الملف مو صحيح، جرب ملف نسخة تاني'); } }; r.readAsText(f); input.value=''; }
+function importBackup(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ try{ let data=JSON.parse(e.target.result); if(!data.devices && !data.sales && !data.purchases){ alert('هاد الملف مو نسخة صحيحة'); return; } if(!confirm('متأكد بدك ترجع هاي النسخة؟ رح تستبدل كل البيانات الحالية')) return; if(data.devices) allDevices=ensureDeviceIds(data.devices); if(data.sales) sales=data.sales; if(data.purchases) purchases=data.purchases; if(data.announcement) adData=data.announcement; if(data.views) viewSettings=data.views; localStorage.setItem('batoul_devices',JSON.stringify(allDevices)); localStorage.setItem('batoul_devices_initialized','1'); saveSales(); savePurchases(); localStorage.setItem('batoul_announcement',JSON.stringify(adData)); localStorage.setItem('batoul_views_settings',JSON.stringify(viewSettings)); checkAnnouncement(); checkViewsStatus(); render(); renderAdmin(); renderLedger(); alert('تم استرجاع النسخة بنجاح ✅ كل شي رجع'); }catch(err){ alert('الملف مو صحيح، جرب ملف نسخة تاني'); } }; r.readAsText(f); input.value=''; }
 function downloadUpdatedHTML(){
   let modal=document.getElementById('adminModal');
   let loginBox=document.getElementById('loginBox');
