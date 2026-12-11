@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>خدمات أحمد القواص _ أم التين</title>
+<title>أحمد القواص - أم التين</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
@@ -90,7 +90,7 @@ label{display:block;font-weight:800;margin:10px 0 4px;text-align:right;font-size
 
 <section class="hero">
 <div class="hero-content">
-<h1 id="mainTitle">خدمات أحمد القواص _ أم التين</h1>
+<h1 id="mainTitle"></h1>
 <div class="hero-name" id="heroName">أحمد القواص _ أم التين</div>
 <p class="hero-desc" id="heroDesc"></p>
 
@@ -205,7 +205,7 @@ label{display:block;font-weight:800;margin:10px 0 4px;text-align:right;font-size
 
 <script>
 const DEFAULTS = {
-  name:"أحمد القواص", area:"أم التين", mainTitle:"خدمات أحمد القواص _ أم التين", headerTitle:"شام كاش\nسيريتل كاش",
+  name:"أحمد القواص", area:"أم التين", mainTitle:"", headerTitle:"شام كاش\nسيريتل كاش",
   desc:"", confirmBtn:"✅ تأكيد التحويل واتساب",
   footer:"استلام شام كاش وسيريتل كاش - 0930688067",
   closedMsg:"⛔ الاستلام متوقف حالياً، جرب بعد شوي",
@@ -331,7 +331,7 @@ function switchPay(p){
   updateWaLinks();
 }
 function applySettings(){
-  document.title = settings.mainTitle;
+  document.title = settings.mainTitle ? settings.mainTitle + ' - ' + settings.name : settings.name + ' - ' + settings.area;
   $('logoName').innerText = settings.name;
   $('logoArea').innerText = settings.area;
   $('mainTitle').innerText = settings.mainTitle;
