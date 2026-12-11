@@ -65,7 +65,7 @@ label{display:block;font-weight:800;margin:14px 0 6px;text-align:right;font-size
 <div id="pay-sham">
 <span class="badge">💙 شام كاش - Sham Cash</span>
 <div class="receive-title" id="shamTitle">📱 امسح الباركود من تطبيق شام كاش</div>
-<div class="qr-wrap"><img id="qrSham" src="https://i.ibb.co/2YgnyyS3/image-a1f8dba3.jpg" alt="باركود شام كاش"></div>
+<div class="qr-wrap"><img id="qrSham" src="https://i.ibb.co/C3H2pt5v/IMG.jpg" alt="باركود شام كاش"></div>
 <div style="font-size:.8rem;color:#94a3b8;text-align:center">أو انسخ عنوان المحفظة:</div>
 <div class="wallet-id" id="walletSham">48a90f992b156b303a88789dd3bb97d5</div>
 <button class="copy-btn" id="copyShamBtn" onclick="copyText(document.getElementById('walletSham').innerText,'تم نسخ عنوان محفظة شام كاش ✅')">📋 نسخ عنوان محفظة شام كاش</button>
@@ -170,7 +170,7 @@ const DEFAULTS = {
   footer:"استلام شام كاش وسيريتل كاش - أحمد القواص - 0930688067",
   closedMsg:"⛔ الاستلام متوقف حالياً، جرب بعد شوي",
   shamTitle:"📱 امسح الباركود من تطبيق شام كاش",
-  walletSham:"48a90f992b156b303a88789dd3bb97d5", qrSham:"https://i.ibb.co/2YgnyyS3/image-a1f8dba3.jpg",
+  walletSham:"48a90f992b156b303a88789dd3bb97d5", qrSham:"https://i.ibb.co/C3H2pt5v/IMG.jpg",
   copySham:"📋 نسخ عنوان محفظة شام كاش",
   syriatelTitle:"📱 حوّل على رقم سيريتل كاش", walletSyriatel:"0930688067",
   qrSyriatel:"https://i.ibb.co/XZKyB880/1796980328150.png", syriatelCode:"*3040#",
@@ -212,7 +212,6 @@ function applySettings(){
   badge.className='status '+(IS_OPEN?'on':'off'); badge.innerText=IS_OPEN?'● متاح الآن':'● متوقف حالياً';
   document.getElementById('closedMsg').classList.toggle('hidden',IS_OPEN);
   document.getElementById('mainForm').classList.toggle('hidden',!IS_OPEN);
-  // تعبئة حقول اللوحة
   document.getElementById('editName').value=settings.name;
   document.getElementById('editMainTitle').value=settings.mainTitle;
   document.getElementById('editHeaderTitle').value=settings.headerTitle;
@@ -271,7 +270,6 @@ function saveSettings(){
   settings.walletSyriatel = v('newWalletSyriatel')||settings.walletSyriatel;
   settings.qrSyriatel = v('newQrSyriatel')||settings.qrSyriatel;
   settings.syriatelCode = v('editSyriatelCode')||settings.syriatelCode;
-  // اذا غير الكود، حدث نص زر النسخ تلقائياً اذا كان فيه الكود القديم
   settings.copySyriatel = v('editCopySyriatel')||settings.copySyriatel;
   settings.copyCode = v('editCopyCode')||("📋 نسخ كود التحويل "+settings.syriatelCode);
   settings.wa = v('newWa')||settings.wa;
