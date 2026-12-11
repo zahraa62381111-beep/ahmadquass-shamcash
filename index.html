@@ -2,77 +2,97 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>استلام شام كاش وسيريتل كاش - أحمد القواص</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استلام شام كاش وسيريتل كاش - أحمد القواص _ أم التين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
+:root{
+  --bg:#0f172a; --card:#1e293b; --border:#334155; --cyan:#00b4d8;
+  --green:#22c55e; --red:#ef4444; --orange:#f97316; --yellow:#facc15;
+  --muted:#94a3b8; --light:#cbd5e1;
+}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
 html,body{height:100%}
-body{background:#0f172a;color:#fff;display:flex;flex-direction:column;min-height:100vh}
-header{padding:10px 4%;background:rgba(15,23,42,.95);display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;color:#00b4d8;font-size:16px}
-.status{font-size:.7rem;padding:4px 9px;border-radius:999px;font-weight:800}
-.status.on{background:#22c55e;color:#fff}.status.off{background:#ef4444;color:#fff}
+body{background:var(--bg);color:#fff;display:flex;flex-direction:column;min-height:100vh}
+header{padding:10px 4% 8px;background:rgba(15,23,42,.95);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.header-right{display:flex;flex-direction:column;align-items:flex-start;text-align:right;line-height:1.25;flex-shrink:0}
+.logo{font-weight:900;color:var(--cyan);font-size:15px}
+.header-sub{font-size:.78rem;color:var(--light);font-weight:700}
+.header-status-box{flex:1;min-width:68px;max-width:170px;background:var(--green);border:1.5px solid var(--green);color:#fff;border-radius:10px;padding:6px 8px;text-align:center;line-height:1.2;font-size:.82rem;font-weight:900;white-space:nowrap}
+.header-status-box.off{background:var(--red);border-color:var(--red);color:#fff}
+.header-left{display:flex;flex-direction:column;align-items:flex-end;text-align:left;line-height:1.25;font-size:.78rem;color:#a5f3fc;font-weight:900;flex-shrink:0}
+.status{display:none}
 .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 4%}
 .hero-content{background:rgba(30,41,59,.6);padding:12px 10px;border-radius:16px;width:100%;max-width:440px;border:1px solid rgba(255,255,255,.08);text-align:center}
 .hero-content h1{font-size:1.05rem;line-height:1.2}
-.hero-name{font-size:.9rem;font-weight:900;color:#00b4d8}
-.hero-desc{color:#cbd5e1;font-size:.72rem;margin:2px 0 5px}
-.receive-box{background:#1e293b;border:1px solid rgba(0,180,216,.3);border-radius:14px;padding:10px;width:100%;margin-top:3px}
-.receive-title{font-size:.82rem;font-weight:900;color:#00b4d8;margin-bottom:5px;text-align:center}
+.hero-name{display:none}
+.hero-desc{display:none}
+.receive-box{background:var(--card);border:1px solid rgba(0,180,216,.3);border-radius:14px;padding:10px;width:100%;margin-top:3px}
+.receive-title{font-size:.82rem;font-weight:900;color:var(--cyan);margin-bottom:5px;text-align:center}
 .qr-wrap{text-align:center;background:#fff;padding:5px;border-radius:10px;max-width:165px;margin:0 auto 5px;overflow:hidden}
 .qr-wrap img{width:100%;height:150px;object-fit:contain;display:block;border-radius:8px}
 .qr-big{max-width:250px;padding:6px}
 .qr-big img{height:230px}
-.qr-service{max-width:150px;padding:5px;margin:6px auto}
-.qr-service img{height:140px}
-.wallet-id{background:#0f172a;padding:6px;border-radius:8px;font-family:monospace;font-size:11px;word-break:break-all;direction:ltr;text-align:center}
-.copy-btn{background:#00b4d8;color:#0f172a;border:0;padding:10px 12px;border-radius:30px;font-weight:900;margin-top:5px;cursor:pointer;width:100%;font-size:13px}
+.qr-service{max-width:230px;padding:7px;margin:6px auto}
+.qr-service img{height:210px}
+.wallet-id{background:var(--bg);padding:6px;border-radius:8px;font-family:monospace;font-size:11px;word-break:break-all;direction:ltr;text-align:center}
+.copy-btn{background:var(--cyan);color:var(--bg);border:0;padding:10px 12px;border-radius:30px;font-weight:900;margin-top:5px;cursor:pointer;width:100%;font-size:13px}
+.copy-btn:active{transform:scale(.98)}
 .btn{padding:10px 14px;border-radius:30px;font-weight:800;border:none;cursor:pointer}
 .btn-green{background:#25D366;color:#fff;width:100%;margin-top:7px;font-size:14px}
-.btn-blue{background:#00b4d8;color:#fff;width:100%}
-.btn-gray{background:#334155;color:#fff}
-.btn-orange{background:#f97316;color:#fff;width:100%;margin-top:7px;font-size:14px}
+.btn-blue{background:var(--cyan);color:#fff;width:100%}
+.btn-gray{background:var(--border);color:#fff}
+.btn-orange{background:var(--orange);color:#fff;width:100%;margin-top:7px;font-size:14px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:10000;display:none;align-items:center;justify-content:center;padding:10px;overflow-y:auto}
-.modal-box{background:#1e293b;padding:16px;border-radius:16px;max-width:600px;width:100%;margin:auto;max-height:92vh;overflow-y:auto}
-.modal-box input,.modal-box textarea,.modal-box select{width:100%;padding:9px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#0f172a;color:#fff;margin-bottom:8px;outline:none;font-size:14px}
-.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#22c55e;color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;z-index:20000;display:none;white-space:nowrap;font-size:13px;max-width:90%;overflow:hidden;text-overflow:ellipsis}
-footer{text-align:center;padding:8px;background:#090d16;color:#94a3b8;font-size:.65rem}
+.modal-box{background:var(--card);padding:16px;border-radius:16px;max-width:600px;width:100%;margin:auto;max-height:92vh;overflow-y:auto}
+.modal-box input,.modal-box textarea,.modal-box select{width:100%;padding:9px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:var(--bg);color:#fff;margin-bottom:8px;outline:none;font-size:14px}
+.modal-box input:focus,.modal-box textarea:focus,.modal-box select:focus{border-color:var(--cyan)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;z-index:20000;display:none;white-space:nowrap;font-size:13px;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+footer{text-align:center;padding:8px;background:#090d16;color:var(--muted);font-size:.65rem;cursor:pointer;user-select:none}
 .pay-tabs{display:flex;gap:5px;margin-bottom:7px}
-.pay-tabs button{flex:1;background:#0f172a;border:2px solid #334155;color:#fff;padding:8px 4px;border-radius:12px;font-weight:900;cursor:pointer;font-size:13px}
-.pay-tabs button.active{border-color:#00b4d8;background:#00b4d8;color:#0f172a}
-.pay-tabs button.active.service{border-color:#f97316;background:#f97316}
+.pay-tabs button{flex:1;background:var(--bg);border:2px solid var(--border);color:#fff;padding:8px 4px;border-radius:12px;font-weight:900;cursor:pointer;font-size:13px}
+.pay-tabs button.active{border-color:var(--cyan);background:var(--cyan);color:var(--bg)}
+.pay-tabs button.active.service{border-color:var(--orange);background:var(--orange)}
 .hidden{display:none!important}
-.badge{display:inline-block;background:#22c55e;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;margin-bottom:4px}
-label{display:block;font-weight:800;margin:10px 0 4px;text-align:right;font-size:12px;color:#facc15}
-.section-title{background:#0f172a;padding:8px;border-radius:8px;text-align:center;font-weight:900;margin:12px 0 5px;border:1px solid #334155;font-size:13px}
-.service-box{background:#0f172a;border:1px solid rgba(249,115,22,.4);border-radius:12px;padding:10px;text-align:right}
-.service-box input,.service-box select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#1e293b;color:#fff;outline:none;text-align:center;font-weight:700;font-size:14px;margin-bottom:7px;direction:ltr}
+.badge{display:inline-block;background:var(--green);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;margin-bottom:4px}
+label{display:block;font-weight:800;margin:10px 0 4px;text-align:right;font-size:12px;color:var(--yellow)}
+.section-title{background:var(--bg);padding:8px;border-radius:8px;text-align:center;font-weight:900;margin:12px 0 5px;border:1px solid var(--border);font-size:13px}
+.service-box{background:var(--bg);border:1px solid rgba(249,115,22,.4);border-radius:12px;padding:10px;text-align:right}
+.service-box input,.service-box select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:var(--card);color:#fff;outline:none;text-align:center;font-weight:700;font-size:14px;margin-bottom:7px;direction:ltr}
 .service-box input[readonly]{cursor:pointer}
-.check-box{display:flex;gap:8px;align-items:center;background:#1e293b;border:2px solid #22c55e;border-radius:10px;padding:10px;cursor:pointer;margin:8px 0}
-.check-box input{width:22px!important;height:22px;accent-color:#22c55e;margin:0!important;cursor:pointer}
+.check-box{display:flex;gap:8px;align-items:center;background:var(--card);border:2px solid var(--green);border-radius:10px;padding:10px;cursor:pointer;margin:8px 0}
+.check-box input{width:22px!important;height:22px;accent-color:var(--green);margin:0!important;cursor:pointer}
 .check-box span{font-weight:900;font-size:13px;color:#fff}
-.share-receipt{background:#25D366;border-radius:12px;padding:10px;text-align:center;margin:8px 0}
-.share-receipt p{font-size:12px;font-weight:900;color:#fff;margin-bottom:7px;line-height:1.4}
-.share-receipt a{display:block;background:#fff;color:#075e54;padding:11px 12px;border-radius:30px;font-weight:900;width:100%;font-size:13px;text-decoration:none}
 .error-msg{color:#fca5a5;font-size:11px;text-align:center;display:none;margin-top:4px;font-weight:700}
 .catTable{max-height:420px;overflow:auto}
-.catRow{display:flex;justify-content:space-between;align-items:center;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}
-.catRow:hover,.catRow.selected{border-color:#f97316;background:#334155}
-.catRow b{font-size:18px;color:#facc15}
+.catRow{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}
+.catRow:hover,.catRow.selected{border-color:var(--orange);background:var(--border)}
+.catRow b{font-size:18px;color:var(--yellow)}
+.muted{font-size:.75rem;color:var(--muted);text-align:center}
+.calc-note{font-size:11px;color:#facc15;text-align:center;margin:-2px 0 4px;font-weight:700}
 </style>
 </head>
 <body>
 <header>
-<div class="logo" id="logoName">أحمد القواص</div>
-<div style="display:flex;gap:6px;align-items:center"><span id="statusBadge" class="status on">● متاح</span><span id="headerTitle" style="font-size:.75rem;color:#a5f3fc;font-weight:700">استلام شام وسيريتل</span></div>
+  <div class="header-right">
+    <div class="logo" id="logoName">أحمد القواص</div>
+    <div class="header-sub" id="logoArea">أم التين</div>
+  </div>
+  <div class="header-status-box" id="headerStatusBox">متاح الآن</div>
+  <div class="header-left" id="headerTitle">
+    <span>شام كاش</span>
+    <span>سيريتل كاش</span>
+  </div>
+  <span id="statusBadge" class="status">● متاح</span>
 </header>
 
 <section class="hero">
 <div class="hero-content">
 <h1 id="mainTitle">استلام شام كاش وسيريتل كاش</h1>
-<div class="hero-name" id="heroName">أحمد القواص</div>
-<p class="hero-desc" id="heroDesc">اختار طريقة الدفع، امسح الباركود، حوّل، وكبس تأكيد.</p>
+<div class="hero-name" id="heroName">أحمد القواص _ أم التين</div>
+<p class="hero-desc" id="heroDesc"></p>
 
 <div class="receive-box">
 <div id="closedMsg" class="hidden" style="background:#ef4444;padding:10px;border-radius:10px;font-weight:900;text-align:center;font-size:13px">⛔ الاستلام متوقف حالياً، جرب بعد شوي</div>
@@ -86,8 +106,8 @@ label{display:block;font-weight:800;margin:10px 0 4px;text-align:right;font-size
 <div id="pay-sham">
 <span class="badge">💙 شام كاش</span>
 <div class="receive-title" id="shamTitle">📱 امسح الباركود من تطبيق شام كاش</div>
-<div class="qr-wrap qr-big"><img id="qrSham" src="https://i.ibb.co/C3H2pt5v/IMG.jpg" alt="باركود شام كاش" onerror="this.src='https://via.placeholder.com/250x230?text=QR+غير+متوفر'"></div>
-<div style="font-size:.75rem;color:#94a3b8;text-align:center">أو انسخ عنوان المحفظة:</div>
+<div class="qr-wrap qr-big"><img id="qrSham" src="https://i.ibb.co/C3H2pt5v/IMG.jpg" alt="باركود شام كاش" loading="lazy" decoding="async" onerror="this.src='https://via.placeholder.com/250x230?text=QR+غير+متوفر'"></div>
+<div class="muted">أو انسخ عنوان المحفظة:</div>
 <div class="wallet-id" id="walletSham">48a90f992b156b303a88789dd3bb97d5</div>
 <button class="copy-btn" id="copyShamBtn" onclick="copyText(document.getElementById('walletSham').innerText,'تم نسخ عنوان محفظة شام كاش ✅')">📋 نسخ عنوان محفظة شام كاش</button>
 </div>
@@ -95,51 +115,43 @@ label{display:block;font-weight:800;margin:10px 0 4px;text-align:right;font-size
 <div id="pay-syriatel" class="hidden">
 <span class="badge" style="background:#facc15;color:#000">💛 سيريتل كاش</span>
 <div class="receive-title" id="syriatelTitle">📱 حوّل على رقم سيريتل كاش</div>
-<div class="qr-wrap"><img id="qrSyriatel" src="https://i.ibb.co/XZKyB880/1796980328150.png" alt="باركود سيريتل كاش" onerror="this.src='https://via.placeholder.com/165x150?text=QR+غير+متوفر'"></div>
-<div style="font-size:.75rem;color:#94a3b8;text-align:center">رقم سيريتل كاش:</div>
+<div class="qr-wrap"><img id="qrSyriatel" src="https://i.ibb.co/XZKyB880/1796980328150.png" alt="باركود سيريتل كاش" loading="lazy" decoding="async" onerror="this.src='https://via.placeholder.com/165x150?text=QR+غير+متوفر'"></div>
+<div class="muted">رقم سيريتل كاش:</div>
 <div class="wallet-id" id="walletSyriatel" style="font-size:17px;letter-spacing:2px">0930688067</div>
 <button class="copy-btn" id="copySyriatelBtn" style="background:#facc15" onclick="copyText(document.getElementById('walletSyriatel').innerText,'تم نسخ رقم سيريتل كاش ✅')">📋 نسخ رقم سيريتل كاش</button>
 <button class="copy-btn" id="copyCodeBtn" style="background:#334155;color:#fff" onclick="copySyriatelCode()">📋 نسخ كود التحويل *3040#</button>
-<p style="font-size:.75rem;color:#94a3b8;margin-top:5px"><span>من موبايلك اطلب</span> <b style="color:#fff" dir="ltr" id="syriatelCodeText">*3040#</b> <span>واختار تحويل واكتب الرقم.</span></p>
+<p class="muted" style="margin-top:5px"><span>من موبايلك اطلب</span> <b style="color:#fff" dir="ltr" id="syriatelCodeText">*3040#</b> <span>واختار تحويل واكتب الرقم.</span></p>
 </div>
 
 <div id="pay-service" class="hidden">
 <span class="badge" style="background:#f97316">📱 تحويل رصيد سيريتل</span>
 <div class="receive-title" id="serviceTitle">تحويل رصيد سيريتل - الدفع عبر شام كاش</div>
 <div class="service-box">
-
 <div style="text-align:center">
 <div style="font-size:12px;font-weight:900;color:#00b4d8;margin-bottom:4px">📱 امسح باركود شام كاش للدفع</div>
-<div class="qr-wrap qr-service"><img id="qrShamService" src="https://i.ibb.co/C3H2pt5v/IMG.jpg" alt="باركود شام كاش للدفع" onerror="this.src='https://via.placeholder.com/150x140?text=QR+غير+متوفر'"></div>
+<div class="qr-wrap qr-service"><img id="qrShamService" src="https://i.ibb.co/C3H2pt5v/IMG.jpg" alt="باركود شام كاش للدفع" loading="lazy" decoding="async" onerror="this.src='https://via.placeholder.com/230x210?text=QR+غير+متوفر'"></div>
 <div style="font-size:11px;color:#94a3b8"><span id="serviceWalletText" style="font-family:monospace;direction:ltr">48a90f992b156b303a88789dd3bb97d5</span></div>
 </div>
-
 <button class="copy-btn" style="background:#00b4d8;margin-top:8px;margin-bottom:8px" onclick="copyText(document.getElementById('walletSham').innerText,'تم نسخ محفظة شام كاش ✅')">📋 نسخ محفظة شام كاش للدفع</button>
-
 <label style="color:#fb923c;margin-top:0">📱 الرقم:</label>
-<input type="tel" id="servicePhone" placeholder="09xxxxxxxx" inputmode="numeric" maxlength="10" dir="ltr" oninput="forceEnglishDigits(this);validateServiceForm()">
+<input type="tel" id="servicePhone" placeholder="09xxxxxxxx" inputmode="numeric" maxlength="10" dir="ltr" autocomplete="tel" oninput="forceEnglishDigits(this);validateServiceForm()">
 <div id="phoneError" class="error-msg">الرقم لازم يكون 10 أرقام ويبلش بـ 09</div>
-
 <label style="color:#fb923c">💰 كمية التعبئة:</label>
 <input type="text" id="serviceAmount" readonly placeholder="اضغط واختار" dir="ltr" onclick="openCatsModal()" onkeydown="event.preventDefault();openCatsModal()">
 <div id="amountError" class="error-msg">اختار فئة من القائمة</div>
 
-<label style="color:#4ade80">💙 المبلغ المحوّل عبر شام كاش:</label>
-<input type="tel" id="serviceSentAmount" placeholder="25000" inputmode="numeric" dir="ltr" oninput="forceEnglishDigits(this);validateServiceForm()">
+<label style="color:#4ade80">💙 يجب تحويل المبلغ الموجود في الخانة أدناه عبر شام كاش</label>
+<input type="tel" id="serviceSentAmount" placeholder="يُحسب تلقائياً" inputmode="numeric" dir="ltr" autocomplete="off" readonly oninput="forceEnglishDigits(this);validateServiceForm()">
+<div id="calcNote" class="calc-note">المبلغ = فئة التعبئة + 30%</div>
 <div id="sentAmountError" class="error-msg">اكتب المبلغ المحوّل</div>
 
 <label class="check-box"><input type="checkbox" id="servicePaid" onchange="toggleShareReceipt()"><span id="servicePaidLabel">✅ تم الدفع عبر شام كاش</span></label>
-
-<div id="shareReceiptBox" class="share-receipt hidden">
-<a id="shareReceiptLink" href="https://wa.me/963930688067" target="_blank" rel="noopener">📤 مشاركة الوصل على واتساب 0930688067</a>
-</div>
 
 <a id="serviceConfirmLink" href="#" onclick="return confirmService(event)" class="btn btn-orange" style="display:block;text-align:center;text-decoration:none">📱 تأكيد طلب تحويل الرصيد</a>
 </div>
 </div>
 
 <a id="confirmLink" href="https://wa.me/963930688067" target="_blank" rel="noopener" class="btn btn-green" style="display:block;text-align:center;text-decoration:none;margin-top:7px">✅ تأكيد التحويل واتساب</a>
-<p style="font-size:.7rem;color:#94a3b8;text-align:center;margin-top:5px" id="bottomNote">بعد التحويل، ارفق صورة الإشعار على الواتساب وخلص.</p>
 </div>
 </div>
 </div>
@@ -148,7 +160,7 @@ label{display:block;font-weight:800;margin:10px 0 4px;text-align:right;font-size
 <div class="modal" id="catsModal">
 <div class="modal-box" style="border:2px solid #f97316">
 <h3 style="text-align:center">📋 اختار فئة التعبئة</h3>
-<input id="catSearch" placeholder="🔍 ابحث..." dir="ltr" inputmode="numeric" oninput="forceEnglishDigits(this);renderCatsTable(this.value)">
+<input id="catSearch" placeholder="🔍 ابحث..." dir="ltr" inputmode="numeric" autocomplete="off" oninput="forceEnglishDigits(this);renderCatsTable(this.value)">
 <div class="catTable" id="catsTable"></div>
 <button class="btn btn-gray" style="width:100%;margin-top:10px" onclick="closeCatsModal()">✖ إغلاق</button>
 </div>
@@ -159,45 +171,43 @@ label{display:block;font-weight:800;margin:10px 0 4px;text-align:right;font-size
 <h2 style="text-align:center;margin-bottom:12px;font-size:17px">🔒 لوحة التحكم</h2>
 <div id="loginBox">
 <p id="setupPassHint" style="font-size:12px;color:#facc15;text-align:center;margin-bottom:8px;display:none">أول مرة: اختر كلمة مرور قوية للأدمن</p>
-<input type="password" id="adminPass" placeholder="كلمة المرور">
+<input type="password" id="adminPass" placeholder="كلمة المرور" autocomplete="current-password">
 <button class="btn btn-blue" onclick="checkPass()">دخول</button>
 <button class="btn btn-gray" style="width:100%;margin-top:8px" onclick="closeAdmin()">إغلاق</button>
 </div>
 <div id="adminBox" style="display:none">
 <div class="section-title">📝 محتوى الموقع</div>
-<label>اسمك:</label><input type="text" id="editName">
+<label>اسمك:</label><input type="text" id="editName" autocomplete="name">
 <label>العنوان الرئيسي:</label><input type="text" id="editMainTitle">
-<label>الوصف:</label><textarea id="editDesc" rows="2"></textarea>
 <label>رسالة الإغلاق:</label><input type="text" id="editClosedMsg">
 <div class="section-title">💙 شام كاش</div>
-<label>عنوان محفظة شام كاش:</label><input type="text" id="newWalletSham">
-<label>رابط صورة QR شام كاش:</label><input type="text" id="newQrSham">
+<label>عنوان محفظة شام كاش:</label><input type="text" id="newWalletSham" dir="ltr">
+<label>رابط صورة QR شام كاش:</label><input type="text" id="newQrSham" dir="ltr">
 <div class="section-title">💛 سيريتل كاش</div>
-<label>رقم سيريتل كاش:</label><input type="text" id="newWalletSyriatel">
-<label>رابط صورة QR سيريتل:</label><input type="text" id="newQrSyriatel">
-<label>كود التحويل:</label><input type="text" id="editSyriatelCode">
+<label>رقم سيريتل كاش:</label><input type="text" id="newWalletSyriatel" dir="ltr">
+<label>رابط صورة QR سيريتل:</label><input type="text" id="newQrSyriatel" dir="ltr">
+<label>كود التحويل:</label><input type="text" id="editSyriatelCode" dir="ltr">
 <div class="section-title">⚙️ إعدادات عامة</div>
-<label>رقم الواتساب (963...):</label><input type="text" id="newWa">
+<label>رقم الواتساب (963...):</label><input type="text" id="newWa" dir="ltr">
 <label>الحالة:</label><select id="newStatus"><option value="on">✅ متاح</option><option value="off">⛔ متوقف</option></select>
 <label>تشغيل خدمة تحويل الرصيد؟</label><select id="editServiceEnabled"><option value="on">✅ مفعلة</option><option value="off">⛔ موقفة</option></select>
 <button class="btn btn-blue" style="margin-top:12px" onclick="saveSettings()">💾 حفظ للمعاينة</button>
 <button class="btn btn-gray" style="width:100%;margin-top:8px" onclick="closeAdmin()">إغلاق</button>
 <hr style="margin:12px 0;border-color:#334155">
-<label>كلمة مرور جديدة:</label><input type="password" id="newAdminPass" placeholder="كلمة جديدة قوية">
+<label>كلمة مرور جديدة:</label><input type="password" id="newAdminPass" placeholder="كلمة جديدة قوية" autocomplete="new-password">
 <button class="btn btn-blue" onclick="changePassword()">تغيير كلمة المرور</button>
 </div>
 </div>
 </div>
 
-<div class="toast" id="toast">تم ✅</div>
-<footer id="footerText">استلام شام كاش وسيريتل كاش - أحمد القواص - 0930688067</footer>
+<div class="toast" id="toast" role="status">تم ✅</div>
+<footer id="footerText">استلام شام كاش وسيريتل كاش - 0930688067</footer>
 
 <script>
 const DEFAULTS = {
-  name:"أحمد القواص", mainTitle:"استلام شام كاش وسيريتل كاش", headerTitle:"استلام شام وسيريتل",
-  desc:"اختار طريقة الدفع، امسح الباركود، حوّل، وكبس تأكيد.",
-  confirmBtn:"✅ تأكيد التحويل واتساب", bottomNote:"بعد التحويل، ارفق صورة الإشعار على الواتساب وخلص.",
-  footer:"استلام شام كاش وسيريتل كاش - أحمد القواص - 0930688067",
+  name:"أحمد القواص", area:"أم التين", mainTitle:"استلام شام كاش وسيريتل كاش", headerTitle:"شام كاش\nسيريتل كاش",
+  desc:"", confirmBtn:"✅ تأكيد التحويل واتساب",
+  footer:"استلام شام كاش وسيريتل كاش - 0930688067",
   closedMsg:"⛔ الاستلام متوقف حالياً، جرب بعد شوي",
   shamTitle:"📱 امسح الباركود من تطبيق شام كاش",
   walletSham:"48a90f992b156b303a88789dd3bb97d5", qrSham:"https://i.ibb.co/C3H2pt5v/IMG.jpg",
@@ -207,36 +217,44 @@ const DEFAULTS = {
   copySyriatel:"📋 نسخ رقم سيريتل كاش", copyCode:"📋 نسخ كود التحويل *3040#",
   wa:"963930688067", open:"on", serviceEnabled:"on",
   serviceTitle:"تحويل رصيد سيريتل - الدفع عبر شام كاش",
-  serviceDesc:"بعد ما تحوّل على شام كاش، حط صح على تم الدفع وكبس تأكيد، وبيوصلك الرصيد.",
-  servicePaidLabel:"✅ تم الدفع عبر شام كاش",
+  serviceDesc:"", servicePaidLabel:"✅ تم الدفع عبر شام كاش",
   shareReceiptBtn:"📤 مشاركة الوصل على واتساب 0930688067"
 };
-
 const CATS = [288,384,480,576,961,2019,2307,2403,2596,3076,4038,4519,4807,5288,6250,6826,7211,7788,8173,8653,9615,10096,10576,11538,12500,13076,14423,16057,16346,17307,18365,19230,21153,24038,28846,31730,37019,43269,48076,57692,62500,72115,76923,95192];
+const FEE_RATE = 0.30;
 let selectedCat = null;
-
 let settings = {...DEFAULTS};
+function enforcePinnedFields(){
+  settings.headerTitle = "شام كاش\nسيريتل كاش";
+  settings.desc = "";
+  settings.footer = "استلام شام كاش وسيريتل كاش - 0930688067";
+}
 try{
-  const saved = localStorage.getItem('sham_admin_preview');
+  localStorage.removeItem('sham_admin_preview');
+  const saved = localStorage.getItem('sham_admin_preview_v2');
   if(saved){ const parsed = JSON.parse(saved); if(parsed && typeof parsed==='object') settings = {...DEFAULTS, ...parsed}; }
-}catch(e){ settings={...DEFAULTS}; }
-
+  enforcePinnedFields();
+}catch(e){ settings={...DEFAULTS}; enforcePinnedFields(); }
 let currentPay = 'sham';
-
-// تحويل الأرقام العربية / الفارسية لأرقام إنكليزية + منع أي شي غير الأرقام
-function toEnglishDigits(str){
-  return String(str||'').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^\d]/g,'');
-}
+const $ = id => document.getElementById(id);
+const toEnglishDigits = str => String(str||'').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^\d]/g,'');
 function forceEnglishDigits(el){
-  const start = el.selectionStart;
-  el.value = toEnglishDigits(el.value);
-  try{ el.setSelectionRange(start, start); }catch(e){}
+  const pos = el.selectionStart ?? el.value.length;
+  const clean = toEnglishDigits(el.value);
+  const diff = el.value.length - clean.length;
+  el.value = clean;
+  try{ const np = Math.max(0, pos - diff); el.setSelectionRange(np, np); }catch(e){}
 }
-
 async function hashPass(p){ const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(p)); return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function showToast(t){ let e=document.getElementById('toast'); e.innerText=t; e.style.display='block'; setTimeout(()=>e.style.display='none',2500); }
-const fmt = n => Number(String(n).replace(/,/g,'')).toLocaleString('en-US');
-
+function showToast(t){ const e=$('toast'); e.innerText=t; e.style.display='block'; clearTimeout(e._t); e._t=setTimeout(()=>e.style.display='none',2500); }
+const fmt = n => { const num = Number(String(n ?? '').replace(/,/g,'')); return isNaN(num) ? '0' : num.toLocaleString('en-US'); };
+const calcSentAmount = cat => Math.ceil(Number(cat) * (1 + FEE_RATE));
+function updateCalcNote(){
+  const amt = Number(String($('serviceAmount').value||'').replace(/,/g,''));
+  const el = $('calcNote');
+  if(!amt || isNaN(amt)){ el.innerText = 'المبلغ = فئة التعبئة + 30%'; return; }
+  el.innerText = fmt(amt) + ' + 30% = ' + fmt(calcSentAmount(amt)) + ' ل.س';
+}
 async function copyText(txt,msg){
   try{
     if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(txt); }
@@ -244,142 +262,140 @@ async function copyText(txt,msg){
     showToast(msg||'تم النسخ ✅');
   }catch(e){ showToast('ما قدرت انسخ، انسخها يدوياً'); }
 }
-function copySyriatelCode(){ copyText(settings.syriatelCode,'تم نسخ كود سيريتل '+settings.syriatelCode+' ✅'); }
-function isValidPhone(p){ return /^09\d{8}$/.test(toEnglishDigits(p)); }
-function isValidAmount(a){ const n=Number(String(a).replace(/,/g,'')); return !isNaN(n) && n>=100; }
-
-function openCatsModal(){
-  document.getElementById('catsModal').style.display='flex';
-  renderCatsTable('');
-  setTimeout(()=>document.getElementById('catSearch').focus(),100);
+function copySyriatelCode(){
+  const num = toEnglishDigits(settings.walletSyriatel);
+  const full = num ? `*3040*${num}#` : settings.syriatelCode;
+  copyText(full,'تم نسخ كود سيريتل '+full+' ✅');
 }
-function closeCatsModal(){ document.getElementById('catsModal').style.display='none'; }
+const isValidPhone = p => /^09\d{8}$/.test(toEnglishDigits(p));
+const isValidAmount = a => { const n=Number(String(a).replace(/,/g,'')); return !isNaN(n) && n>=100; };
+function openCatsModal(){ $('catsModal').style.display='flex'; renderCatsTable(''); setTimeout(()=>$('catSearch').focus(),100); }
+function closeCatsModal(){ $('catsModal').style.display='none'; }
 function renderCatsTable(q){
   q=toEnglishDigits(q||'');
-  let list = CATS.filter(c=>!q || String(c).includes(q));
-  document.getElementById('catsTable').innerHTML = list.map(c=>`<div class="catRow ${String(selectedCat)===String(c)?'selected':''}" onclick="selectCat(${c})"><span><b dir="ltr">${fmt(c)}</b> ل.س</span><span>✅ اختار</span></div>`).join('') || '<p style="text-align:center;color:#94a3b8">لا يوجد فئة مطابقة</p>';
+  const list = CATS.filter(c=>!q || String(c).includes(q));
+  $('catsTable').innerHTML = list.map(c=>`<div class="catRow ${String(selectedCat)===String(c)?'selected':''}" onclick="selectCat(${c})"><span><b dir="ltr">${fmt(c)}</b> ل.س</span><span>✅ اختار</span></div>`).join('') || '<p style="text-align:center;color:#94a3b8">لا يوجد فئة مطابقة</p>';
 }
 function selectCat(amt){
   selectedCat = amt;
-  document.getElementById('serviceAmount').value = String(amt);
-  document.getElementById('serviceSentAmount').value = String(amt);
-  closeCatsModal();
-  validateServiceForm();
-  showToast('تم اختيار فئة '+fmt(amt)+' ✅');
+  $('serviceAmount').value = String(amt);
+  $('serviceSentAmount').value = String(calcSentAmount(amt));
+  updateCalcNote();
+  closeCatsModal(); validateServiceForm(); showToast('تم اختيار فئة '+fmt(amt)+' ✅ يجب تحويل '+fmt(calcSentAmount(amt))+' عبر شام كاش');
 }
-document.getElementById('catsModal').addEventListener('click', e=>{ if(e.target.id==='catsModal') closeCatsModal(); });
-
+$('catsModal').addEventListener('click', e=>{ if(e.target.id==='catsModal') closeCatsModal(); });
 function validateServiceForm(){
-  const phone=toEnglishDigits(document.getElementById('servicePhone').value);
-  const amount=document.getElementById('serviceAmount').value.trim();
-  const sent=toEnglishDigits(document.getElementById('serviceSentAmount').value);
+  const phone=toEnglishDigits($('servicePhone').value);
+  const amount=$('serviceAmount').value.trim();
+  const sent=toEnglishDigits($('serviceSentAmount').value);
   const phoneOk = phone==='' || isValidPhone(phone);
   const amountOk = amount==='' || isValidAmount(amount);
   const sentOk = sent==='' || isValidAmount(sent);
-  document.getElementById('phoneError').style.display = (!phoneOk)?'block':'none';
-  document.getElementById('amountError').style.display = (!amountOk)?'block':'none';
-  document.getElementById('sentAmountError').style.display = (!sentOk)?'block':'none';
+  $('phoneError').style.display = (!phoneOk)?'block':'none';
+  $('amountError').style.display = (!amountOk)?'block':'none';
+  $('sentAmountError').style.display = (!sentOk)?'block':'none';
   updateWaLinks();
   return phoneOk && amountOk && sentOk;
 }
-
 function confirmService(e){
   e.preventDefault();
-  const phone=toEnglishDigits(document.getElementById('servicePhone').value);
-  const amount=document.getElementById('serviceAmount').value.trim();
-  const sent=toEnglishDigits(document.getElementById('serviceSentAmount').value);
-  const paid=document.getElementById('servicePaid').checked;
-  if(!isValidPhone(phone)){ showToast('اكتب رقم صح'); document.getElementById('phoneError').style.display='block'; return false; }
-  if(!isValidAmount(amount)){ showToast('اختار فئة'); document.getElementById('amountError').style.display='block'; openCatsModal(); return false; }
-  if(!isValidAmount(sent)){ showToast('اكتب المبلغ المحوّل'); document.getElementById('sentAmountError').style.display='block'; return false; }
+  const phone=toEnglishDigits($('servicePhone').value);
+  const amount=$('serviceAmount').value.trim();
+  const sent=toEnglishDigits($('serviceSentAmount').value);
+  const paid=$('servicePaid').checked;
+  if(!isValidPhone(phone)){ showToast('اكتب رقم صح'); $('phoneError').style.display='block'; return false; }
+  if(!isValidAmount(amount)){ showToast('اختار فئة'); $('amountError').style.display='block'; openCatsModal(); return false; }
+  const expected = String(calcSentAmount(amount));
+  if(sent !== expected){
+    $('serviceSentAmount').value = expected;
+    showToast('تم تصحيح المبلغ تلقائياً إلى '+fmt(expected)+' (فئة + 30%)');
+    updateCalcNote(); updateWaLinks();
+  }
+  if(!isValidAmount(sent)){ showToast('اكتب المبلغ المحوّل'); $('sentAmountError').style.display='block'; return false; }
   if(!paid){ showToast('حط صح على تم الدفع أولاً ✅'); return false; }
-  window.open(document.getElementById('serviceConfirmLink').dataset.href, '_blank');
+  window.open($('serviceConfirmLink').dataset.href, '_blank', 'noopener');
   return false;
 }
-
 function toggleShareReceipt(){
-  let checked = document.getElementById('servicePaid').checked;
-  document.getElementById('shareReceiptBox').classList.toggle('hidden', !checked);
+  const checked = $('servicePaid').checked;
   if(checked){ updateWaLinks(); showToast('ممتاز! ابعت صورة الوصل هلق 📎'); }
 }
-function buildWaUrl(text){ return "https://wa.me/"+settings.wa+"?text="+encodeURIComponent(text); }
-
+const buildWaUrl = text => "https://wa.me/"+settings.wa+"?text="+encodeURIComponent(text);
 function updateWaLinks(){
-  let d=new Date(); let date=d.toLocaleDateString('en-GB')+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-  let phone=toEnglishDigits(document.getElementById('servicePhone')?.value||'');
-  let amount=document.getElementById('serviceAmount')?.value.trim()||'';
-  let sent=toEnglishDigits(document.getElementById('serviceSentAmount')?.value||'');
-  let payName = currentPay==='sham' ? 'شام كاش 💙' : currentPay==='syriatel' ? 'سيريتل كاش 💛' : 'تحويل رصيد 📱';
-  let msg1 = "*تحويل جديد - "+payName+"*\n----------------\n🕐 التاريخ: "+date+"\n----------------\nتم التحويل ✅ سأرسل صورة الإشعار الآن.";
-  document.getElementById('confirmLink').href = buildWaUrl(msg1);
-  document.getElementById('confirmLink').innerText = settings.confirmBtn;
-  let receiptText = "📱 الرقم المطلوب: "+(phone||'---')+"\n💰 كمية التعبئة: "+(amount?Number(String(amount).replace(/,/g,'')).toLocaleString('en-US')+" ل.س":"---")+"\n💙 المبلغ المحوّل عبر شام كاش: "+(sent?Number(sent).toLocaleString('en-US')+" ل.س":"---")+"\n✅ تم الدفع عبر شام كاش";
-  document.getElementById('shareReceiptLink').href = buildWaUrl(receiptText);
-  document.getElementById('shareReceiptLink').innerText = settings.shareReceiptBtn;
-  let serviceText = "*طلب جديد - تحويل رصيد سيريتل 📱*\n----------------\n📱 الرقم المطلوب تعبئته: "+(phone||'---')+"\n💰 كمية التعبئة المطلوبة: "+(amount?Number(String(amount).replace(/,/g,'')).toLocaleString('en-US')+" ل.س":"---")+"\n💙 المبلغ المحوّل عبر شام كاش: "+(sent?Number(sent).toLocaleString('en-US')+" ل.س":"---")+"\n✅ حالة الدفع: تم الدفع عبر شام كاش 💙\n💳 محفظة شام كاش: "+settings.walletSham+"\n🕐 التاريخ: "+date+"\n----------------\nتم الدفع ✅ حول الرصيد، وسأرسل صورة الإشعار الآن.";
-  const sc=document.getElementById('serviceConfirmLink');
+  const d=new Date(); const date=d.toLocaleDateString('en-GB')+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  const phone=toEnglishDigits($('servicePhone')?.value||'');
+  const amount=$('serviceAmount')?.value.trim()||'';
+  const sent=toEnglishDigits($('serviceSentAmount')?.value||'');
+  const payName = currentPay==='sham' ? 'شام كاش 💙' : currentPay==='syriatel' ? 'سيريتل كاش 💛' : 'تحويل رصيد 📱';
+  const msg1 = "*تحويل جديد - "+payName+"*\n----------------\n🕐 التاريخ: "+date+"\n----------------\nتم التحويل ✅ سأرسل صورة الإشعار الآن.";
+  $('confirmLink').href = buildWaUrl(msg1);
+  $('confirmLink').innerText = settings.confirmBtn;
+  const serviceText = "*طلب جديد - تحويل رصيد سيريتل 📱*\n----------------\n📱 الرقم المطلوب تعبئته: "+(phone||'---')+"\n💰 كمية التعبئة المطلوبة: "+(amount?fmt(amount)+" ل.س":"---")+"\n💙 المبلغ المحوّل عبر شام كاش: "+(sent?fmt(sent)+" ل.س":"---")+"\n✅ حالة الدفع: تم الدفع عبر شام كاش 💙\n💳 محفظة شام كاش: "+settings.walletSham+"\n🕐 التاريخ: "+date+"\n----------------\nتم الدفع ✅ حول الرصيد، وسأرسل صورة الإشعار الآن.";
+  const sc=$('serviceConfirmLink');
   sc.dataset.href = buildWaUrl(serviceText);
   sc.href = buildWaUrl(serviceText);
 }
-
 function applySettings(){
-  document.title = settings.mainTitle + ' - ' + settings.name;
-  document.getElementById('logoName').innerText = settings.name;
-  document.getElementById('headerTitle').innerText = settings.headerTitle;
-  document.getElementById('mainTitle').innerText = settings.mainTitle;
-  document.getElementById('heroName').innerText = settings.name;
-  document.getElementById('heroDesc').innerText = settings.desc;
-  document.getElementById('bottomNote').innerText = settings.bottomNote;
-  document.getElementById('footerText').innerText = settings.footer;
-  document.getElementById('closedMsg').innerText = settings.closedMsg;
-  document.getElementById('shamTitle').innerText = settings.shamTitle;
-  document.getElementById('walletSham').innerText = settings.walletSham;
-  document.getElementById('qrSham').src = settings.qrSham;
-  const qrService = document.getElementById('qrShamService');
-  if(qrService) qrService.src = settings.qrSham;
-  document.getElementById('copyShamBtn').innerText = settings.copySham;
-  document.getElementById('syriatelTitle').innerText = settings.syriatelTitle;
-  document.getElementById('walletSyriatel').innerText = settings.walletSyriatel;
-  document.getElementById('qrSyriatel').src = settings.qrSyriatel;
-  document.getElementById('copySyriatelBtn').innerText = settings.copySyriatel;
-  document.getElementById('copyCodeBtn').innerText = settings.copyCode;
-  document.getElementById('syriatelCodeText').innerText = settings.syriatelCode;
-  document.getElementById('serviceTitle').innerText = settings.serviceTitle;
-  document.getElementById('servicePaidLabel').innerText = settings.servicePaidLabel;
-  document.getElementById('serviceWalletText').innerText = settings.walletSham;
-  document.getElementById('btnService').style.display = settings.serviceEnabled==='off' ? 'none' : '';
+  enforcePinnedFields();
+  const fullAuthor = settings.area ? (settings.name + ' _ ' + settings.area) : settings.name;
+  document.title = settings.mainTitle + ' - ' + fullAuthor;
+  $('logoName').innerText = settings.name;
+  $('logoArea').innerText = settings.area || '';
+  $('headerTitle').innerHTML = '<span>شام كاش</span><span>سيريتل كاش</span>';
+  $('mainTitle').innerText = settings.mainTitle;
+  $('heroName').innerText = fullAuthor;
+  $('heroDesc').innerText = settings.desc;
+  $('footerText').innerText = settings.footer;
+  $('closedMsg').innerText = settings.closedMsg;
+  $('shamTitle').innerText = settings.shamTitle;
+  $('walletSham').innerText = settings.walletSham;
+  $('qrSham').src = settings.qrSham;
+  const qrService = $('qrShamService'); if(qrService) qrService.src = settings.qrSham;
+  $('copyShamBtn').innerText = settings.copySham;
+  $('syriatelTitle').innerText = settings.syriatelTitle;
+  $('walletSyriatel').innerText = settings.walletSyriatel;
+  $('qrSyriatel').src = settings.qrSyriatel;
+  $('copySyriatelBtn').innerText = settings.copySyriatel;
+  $('copyCodeBtn').innerText = settings.copyCode;
+  $('syriatelCodeText').innerText = settings.syriatelCode;
+  $('serviceTitle').innerText = settings.serviceTitle;
+  $('servicePaidLabel').innerText = settings.servicePaidLabel;
+  $('serviceWalletText').innerText = settings.walletSham;
+  $('btnService').style.display = settings.serviceEnabled==='off' ? 'none' : '';
   if(settings.serviceEnabled==='off' && currentPay==='service'){ switchPay('sham'); }
-  let IS_OPEN = settings.open !== 'off';
-  let badge=document.getElementById('statusBadge');
+  const IS_OPEN = settings.open !== 'off';
+  const badge=$('statusBadge');
   badge.className='status '+(IS_OPEN?'on':'off'); badge.innerText=IS_OPEN?'● متاح':'● متوقف';
-  document.getElementById('closedMsg').classList.toggle('hidden',IS_OPEN);
-  document.getElementById('mainForm').classList.toggle('hidden',!IS_OPEN);
-  const setVal=(id,v)=>{ const el=document.getElementById(id); if(el) el.value=v||''; };
-  setVal('editName',settings.name); setVal('editMainTitle',settings.mainTitle); setVal('editDesc',settings.desc); setVal('editClosedMsg',settings.closedMsg);
+  const statusBox=$('headerStatusBox');
+  if(statusBox){
+    statusBox.classList.toggle('off', !IS_OPEN);
+    statusBox.innerText = IS_OPEN ? 'متاح الآن' : 'متوقف الآن';
+  }
+  $('closedMsg').classList.toggle('hidden',IS_OPEN);
+  $('mainForm').classList.toggle('hidden',!IS_OPEN);
+  const setVal=(id,v)=>{ const el=$(id); if(el) el.value=v||''; };
+  setVal('editName',settings.name); setVal('editMainTitle',settings.mainTitle); setVal('editClosedMsg',settings.closedMsg);
   setVal('newWalletSham',settings.walletSham); setVal('newQrSham',settings.qrSham);
   setVal('newWalletSyriatel',settings.walletSyriatel); setVal('newQrSyriatel',settings.qrSyriatel); setVal('editSyriatelCode',settings.syriatelCode);
   setVal('newWa',settings.wa); setVal('newStatus',settings.open); setVal('editServiceEnabled',settings.serviceEnabled);
-  updateWaLinks();
+  updateWaLinks(); updateCalcNote();
 }
-
 function switchPay(p){
  if(p==='service' && settings.serviceEnabled==='off'){ showToast('الخدمة متوقفة حالياً ⛔'); return; }
  currentPay=p;
- document.getElementById('btnSham').classList.toggle('active',p==='sham');
- document.getElementById('btnSyriatel').classList.toggle('active',p==='syriatel');
- document.getElementById('btnService').classList.toggle('active',p==='service');
- document.getElementById('btnService').classList.toggle('service',p==='service');
- document.getElementById('pay-sham').classList.toggle('hidden',p!=='sham');
- document.getElementById('pay-syriatel').classList.toggle('hidden',p!=='syriatel');
- document.getElementById('pay-service').classList.toggle('hidden',p!=='service');
- document.getElementById('confirmLink').style.display = p==='service' ? 'none' : 'block';
- document.getElementById('serviceConfirmLink').style.display = p==='service' ? 'block' : 'none';
- document.getElementById('bottomNote').style.display = p==='service' ? 'none' : 'block';
+ $('btnSham').classList.toggle('active',p==='sham');
+ $('btnSyriatel').classList.toggle('active',p==='syriatel');
+ $('btnService').classList.toggle('active',p==='service');
+ $('btnService').classList.toggle('service',p==='service');
+ $('pay-sham').classList.toggle('hidden',p!=='sham');
+ $('pay-syriatel').classList.toggle('hidden',p!=='syriatel');
+ $('pay-service').classList.toggle('hidden',p!=='service');
+ $('confirmLink').style.display = p==='service' ? 'none' : 'block';
+ $('serviceConfirmLink').style.display = p==='service' ? 'block' : 'none';
  updateWaLinks();
 }
-
 let footerClicks=0, footerTimer=null;
-document.getElementById('footerText').addEventListener('click', ()=>{
+$('footerText').addEventListener('click', ()=>{
   footerClicks++;
   clearTimeout(footerTimer);
   footerTimer=setTimeout(()=>footerClicks=0, 2000);
@@ -387,38 +403,37 @@ document.getElementById('footerText').addEventListener('click', ()=>{
 });
 function openAdmin(){
   const hasPass = !!localStorage.getItem('ahmad_pass_hash');
-  document.getElementById('setupPassHint').style.display = hasPass ? 'none' : 'block';
-  document.getElementById('adminModal').style.display='flex';
+  $('setupPassHint').style.display = hasPass ? 'none' : 'block';
+  $('adminModal').style.display='flex';
 }
-function closeAdmin(){ document.getElementById('adminModal').style.display='none'; document.getElementById('loginBox').style.display='block'; document.getElementById('adminBox').style.display='none'; document.getElementById('adminPass').value=''; }
+function closeAdmin(){ $('adminModal').style.display='none'; $('loginBox').style.display='block'; $('adminBox').style.display='none'; $('adminPass').value=''; }
 async function checkPass(){
-  const input=document.getElementById('adminPass').value;
+  const input=$('adminPass').value;
   if(!input){ showToast('اكتب كلمة المرور'); return; }
   const stored=localStorage.getItem('ahmad_pass_hash');
   if(!stored){
     const h=await hashPass(input);
     localStorage.setItem('ahmad_pass_hash', h);
     showToast('تم إنشاء كلمة مرور جديدة ✅ احفظها');
-    document.getElementById('loginBox').style.display='none'; document.getElementById('adminBox').style.display='block';
+    $('loginBox').style.display='none'; $('adminBox').style.display='block';
     return;
   }
   const h=await hashPass(input);
-  if(h===stored){ document.getElementById('loginBox').style.display='none'; document.getElementById('adminBox').style.display='block'; }
+  if(h===stored){ $('loginBox').style.display='none'; $('adminBox').style.display='block'; }
   else showToast('كلمة المرور غلط!');
 }
 async function changePassword(){
-  let np=document.getElementById('newAdminPass').value.trim();
+  const np=$('newAdminPass').value.trim();
   if(!np || np.length<6){ showToast('كلمة السر لازم تكون 6 أحرف على الأقل'); return; }
   const h=await hashPass(np);
   localStorage.setItem('ahmad_pass_hash', h);
-  document.getElementById('newAdminPass').value='';
+  $('newAdminPass').value='';
   showToast('تم تغيير كلمة المرور ✅');
 }
 function saveSettings(){
-  const v = id => document.getElementById(id).value.trim();
+  const v = id => $(id).value.trim();
   settings.name = v('editName')||settings.name;
   settings.mainTitle = v('editMainTitle')||settings.mainTitle;
-  settings.desc = v('editDesc')||settings.desc;
   settings.closedMsg = v('editClosedMsg')||settings.closedMsg;
   settings.walletSham = v('newWalletSham')||settings.walletSham;
   settings.qrSham = v('newQrSham')||settings.qrSham;
@@ -426,9 +441,10 @@ function saveSettings(){
   settings.qrSyriatel = v('newQrSyriatel')||settings.qrSyriatel;
   settings.syriatelCode = v('editSyriatelCode')||settings.syriatelCode;
   settings.wa = v('newWa')||settings.wa;
-  settings.open = document.getElementById('newStatus').value;
-  settings.serviceEnabled = document.getElementById('editServiceEnabled').value;
-  try{ localStorage.setItem('sham_admin_preview', JSON.stringify(settings)); }catch(e){}
+  settings.open = $('newStatus').value;
+  settings.serviceEnabled = $('editServiceEnabled').value;
+  enforcePinnedFields();
+  try{ localStorage.setItem('sham_admin_preview_v2', JSON.stringify(settings)); }catch(e){}
   applySettings();
   showToast('تم الحفظ للمعاينة ✅');
 }
