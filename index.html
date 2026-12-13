@@ -68,149 +68,663 @@ label{display:block;font-weight:800;margin:10px 0 4px;text-align:right;font-size
 </style>
 </head>
 <body>
-<header><div class="logo-wrap">
-<!-- شعار الموقع SVG -->
-<svg class="logo-svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#091124"/><circle cx="50" cy="50" r="42" fill="none" stroke="#00b7d8" stroke-width="6.5"/><circle cx="50" cy="21" r="4.5" fill="#fbbf24"/><path d="M27 72 L45 31 L55 31 L73 72 L61 72 L57.5 63 L42.5 63 L39 72 Z M46 54 L54 54 L50 43 Z" fill="#00b7d8"/><rect x="38" y="75" width="24" height="5" rx="2.5" fill="#fbbf24"/></svg>
-<div><div class="logo" id="logoName">أحمد القواص</div><div class="header-sub">أم التين</div></div>
-</div><div class="header-status-box" id="headerStatusBox">متاح الآن</div><div class="header-left">خدمات أحمد الإلكترونية</div></header>
+<header>
+  <div class="logo-wrap">
+    <svg class="logo-svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#091124"/><circle cx="50" cy="50" r="42" fill="none" stroke="#00b7d8" stroke-width="6.5"/><circle cx="50" cy="21" r="4.5" fill="#fbbf24"/><path d="M27 72 L45 31 L55 31 L73 72 L61 72 L57.5 63 L42.5 63 L39 72 Z M46 54 L54 54 L50 43 Z" fill="#00b7d8"/><rect x="38" y="75" width="24" height="5" rx="2.5" fill="#fbbf24"/></svg>
+    <div>
+      <div class="logo" id="logoName">أحمد القواص</div>
+      <div class="header-sub" id="headerArea">أم التين</div>
+    </div>
+  </div>
+  <div class="header-status-box" id="headerStatusBox">متاح الآن</div>
+  <div class="header-left" id="headerLeftTitle">خدمات أحمد الإلكترونية</div>
+</header>
+
 <section class="hero"><div class="hero-content"><div class="receive-box">
 <div id="closedMsg" class="hidden" style="background:#ef4444;padding:10px;border-radius:10px;font-weight:900;text-align:center;font-size:13px">⛔ الاستلام متوقف حالياً، جرب بعد شوي</div>
 <div id="mainForm">
 <div id="homeView">
-<div class="brand-mark"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#091124"/><circle cx="50" cy="50" r="42" fill="none" stroke="#00b7d8" stroke-width="6.5"/><circle cx="50" cy="21" r="4.5" fill="#fbbf24"/><path d="M27 72 L45 31 L55 31 L73 72 L61 72 L57.5 63 L42.5 63 L39 72 Z M46 54 L54 54 L50 43 Z" fill="#00b7d8"/><rect x="38" y="75" width="24" height="5" rx="2.5" fill="#fbbf24"/></svg><span style="font-weight:900;font-size:15px">أهلاً فيك، اختار الخدمة:</span></div>
+<div class="brand-mark">
+  <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#091124"/><circle cx="50" cy="50" r="42" fill="none" stroke="#00b7d8" stroke-width="6.5"/><circle cx="50" cy="21" r="4.5" fill="#fbbf24"/><path d="M27 72 L45 31 L55 31 L73 72 L61 72 L57.5 63 L42.5 63 L39 72 Z M46 54 L54 54 L50 43 Z" fill="#00b7d8"/><rect x="38" y="75" width="24" height="5" rx="2.5" fill="#fbbf24"/></svg>
+  <span id="homeWelcomeText" style="font-weight:900;font-size:15px">أهلاً فيك، اختار الخدمة:</span>
+</div>
 <div class="muted">اضغط على أي خدمة لتفتح صفحتها الخاصة</div>
 <div class="services-grid">
-<div class="service-card sham" onclick="openService('sham')"><span class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00b4d8" stroke-width="2"><path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg></span><b>شام كاش</b><span>إرسال / استلام<br>العمولة <span id="homeFeeSham">10%</span></span></div>
-<div class="service-card syriatel" onclick="openService('syriatel')"><span class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="#facc15"/></svg></span><b>سيريتل كاش</b><span>تحويل سيريتل كاش<br>على رقم 0930688067</span></div>
-<div class="service-card transfer" id="homeCardService" onclick="openService('service')"><span class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><b>تحويل رصيد</b><span>تعبئة رصيد سيريتل<br>الدفع عبر شام كاش + 30%</span></div>
-<div class="service-card bills" id="homeCardBills" onclick="openService('bills')"><span class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="#a855f7"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></span><b>فواتير الكهرباء</b><span>دفع فاتورة الكهرباء<br>حمص وكل المحافظات</span></div>
-</div><div style="margin-top:10px;font-size:11px;color:#94a3b8;line-height:1.6">أم التين - واتساب 0930688067<br>بعد اختيار الخدمة، عبّي البيانات وكبّس تأكيد واتساب.</div>
+  <div class="service-card sham" onclick="openService('sham')"><span class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00b4d8" stroke-width="2"><path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg></span><b>شام كاش</b><span>إرسال / استلام<br>العمولة <span id="homeFeeSham">10%</span></span></div>
+  <div class="service-card syriatel" onclick="openService('syriatel')"><span class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="#facc15"/></svg></span><b>سيريتل كاش</b><span>تحويل سيريتل كاش<br>على رقم <span id="homeSyriatelNum" dir="ltr">0930688067</span></span></div>
+  <div class="service-card transfer" id="homeCardService" onclick="openService('service')"><span class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><b>تحويل رصيد</b><span>تعبئة رصيد سيريتل<br>الدفع عبر شام كاش + 30%</span></div>
+  <div class="service-card bills" id="homeCardBills" onclick="openService('bills')"><span class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="#a855f7"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></span><b>فواتير الكهرباء</b><span>دفع فاتورة الكهرباء<br>حمص وكل المحافظات</span></div>
 </div>
+<div id="homeFooterNote" style="margin-top:10px;font-size:11px;color:#94a3b8;line-height:1.6">أم التين - واتساب 0930688067<br>بعد اختيار الخدمة، عبّي البيانات وكبّس تأكيد واتساب.</div>
+</div>
+
 <div id="serviceView" class="hidden">
-<button class="back-btn" onclick="goHome()">⬅ رجوع لكل الخدمات</button><div id="servicePageTitle" class="service-page-title"></div>
+<button class="back-btn" onclick="goHome()">⬅ رجوع لكل الخدمات</button>
+<div id="servicePageTitle" class="service-page-title"></div>
+
 <div id="pay-sham" class="hidden">
-<span class="badge">شام كاش</span><div style="text-align:center"><span class="fee-pill" id="shamFeePill">العمولة: 10%</span></div>
-<div class="sub-tabs"><button id="btnShamSend" class="active" onclick="switchShamMode('send')">إرسال</button><button id="btnShamReceive" onclick="switchShamMode('receive')">استلام</button></div>
-<div id="sham-send-box"><div class="receive-title">إرسال شام كاش واستلام كاش</div><div class="sham-box">
-<div style="text-align:center"><div style="font-size:12px;font-weight:900;color:#00b4d8;margin-bottom:4px">امسح باركود شام كاش لإرسال المبلغ</div><div class="qr-wrap qr-service"><img id="qrShamSend" src="https://i.ibb.co/C3H2pt5v/IMG.jpg" alt="باركود شام كاش" onerror="this.src='https://via.placeholder.com/230x210?text=QR'"></div><div style="font-size:11px;color:#94a3b8"><span id="shamSendWalletText" style="font-family:monospace;direction:ltr">48a90f992b156b303a88789dd3bb97d5</span></div></div>
-<button class="copy-btn" style="background:#00b4d8;margin-top:8px;margin-bottom:8px" onclick="copyText(settings.walletSham,'تم نسخ عنوان محفظة شام كاش ✅')">نسخ عنوان محفظة شام كاش</button>
-<label>رقم هاتفك للتواصل:</label><input type="tel" id="cashoutPhone" placeholder="09xxxxxxxx" inputmode="numeric" maxlength="10" dir="ltr" oninput="forceEnglishDigits(this)"><div id="cashoutPhoneError" class="error-msg">الرقم لازم يكون 10 أرقام ويبلش بـ 09</div>
-<label>المبلغ المرسل عبر شام كاش (ل.س قديمة):</label><input type="text" id="cashoutSentAmount" readonly placeholder="اضغط واختار المبلغ" dir="ltr" onclick="openAmountsModal('cashout')"><div id="cashoutAmountError" class="error-msg">اختار مبلغ من القائمة</div>
-<label id="cashoutFeeLabel">قيمة العمولة 10%:</label><input type="text" id="cashoutFeeAmount" placeholder="تُحسب تلقائياً" dir="ltr" readonly>
-<label>المبلغ الذي ستستلمه كاش:</label><input type="text" id="cashoutNetAmount" placeholder="المبلغ بعد خصم العمولة" dir="ltr" readonly style="color:#4ade80;font-weight:900">
-<div id="cashoutCalcNote" class="calc-note">العمولة 10% تُخصم من المبلغ المرسل</div>
-<label class="check-box"><input type="checkbox" id="cashoutPaid"><span>تم إرسال المبلغ عبر شام كاش</span></label>
-<a href="#" onclick="return confirmShamCashout(event)" class="btn btn-cyan-dark" style="display:block;text-align:center;text-decoration:none">تأكيد طلب استلام الكاش واتساب</a>
-</div></div>
-<div id="sham-receive-box" class="hidden"><div class="receive-title">استلام شام كاش</div><div class="sham-box">
-<div class="muted" style="color:#cbd5e1;margin-bottom:6px">ادفع كاش، وبيوصلك المبلغ شام كاش بعد خصم العمولة</div>
-<label>رقم هاتفك للتواصل:</label><input type="tel" id="receivePhone" placeholder="09xxxxxxxx" inputmode="numeric" maxlength="10" dir="ltr" oninput="forceEnglishDigits(this)"><div id="receivePhoneError" class="error-msg">الرقم لازم يكون 10 أرقام ويبلش بـ 09</div>
-<label>المبلغ الذي ستدفعه كاش (ل.س قديمة):</label><input type="text" id="receiveCashAmount" readonly placeholder="اضغط واختار المبلغ" dir="ltr" onclick="openAmountsModal('receive')"><div id="receiveCashError" class="error-msg">اختار مبلغ من القائمة</div>
-<label id="receiveFeeLabel">قيمة العمولة 10%:</label><input type="text" id="receiveFeeAmount" placeholder="تُحسب تلقائياً" dir="ltr" readonly>
-<label>المبلغ الذي سيصلك شام كاش:</label><input type="text" id="receiveNetAmount" placeholder="المبلغ بعد خصم العمولة" dir="ltr" readonly style="color:#4ade80;font-weight:900">
-<div id="receiveCalcNote" class="calc-note">المبلغ = المبلغ كاش - العمولة</div>
-<label>رمز الباركود / عنوان محفظة شام كاش الخاصة بك:</label><input type="text" id="receiveWallet" placeholder="الصق عنوان محفظتك هنا" dir="ltr"><div id="receiveWalletError" class="error-msg">اكتب عنوان محفظة شام كاش الخاصة بك</div>
-<label class="check-box"><input type="checkbox" id="receivePaid"><span>تم دفع المبلغ كاش / جاهز للدفع</span></label>
-<a href="#" onclick="return confirmShamReceive(event)" class="btn btn-cyan-dark" style="display:block;text-align:center;text-decoration:none">تأكيد طلب استلام شام كاش واتساب</a>
-</div></div>
+  <span class="badge">شام كاش</span>
+  <div style="text-align:center"><span class="fee-pill" id="shamFeePill">العمولة: 10%</span></div>
+  <div class="sub-tabs">
+    <button id="btnShamSend" class="active" onclick="switchShamMode('send')">إرسال</button>
+    <button id="btnShamReceive" onclick="switchShamMode('receive')">استلام</button>
+  </div>
+  <div id="sham-send-box">
+    <div class="receive-title">إرسال شام كاش واستلام كاش</div>
+    <div class="sham-box">
+      <div style="text-align:center">
+        <div style="font-size:12px;font-weight:900;color:#00b4d8;margin-bottom:4px">امسح باركود شام كاش لإرسال المبلغ</div>
+        <div class="qr-wrap qr-service"><img id="qrShamSend" src="https://i.ibb.co/C3H2pt5v/IMG.jpg" alt="باركود شام كاش"></div>
+        <div style="font-size:11px;color:#94a3b8"><span id="shamSendWalletText" style="font-family:monospace;direction:ltr">48a90f992b156b303a88789dd3bb97d5</span></div>
+      </div>
+      <button class="copy-btn" style="background:#00b4d8;margin-top:8px;margin-bottom:8px" onclick="copyText(settings.walletSham,'تم نسخ عنوان محفظة شام كاش ✅')">نسخ عنوان محفظة شام كاش</button>
+      <label>رقم هاتفك للتواصل:</label>
+      <input type="tel" id="cashoutPhone" placeholder="09xxxxxxxx" inputmode="numeric" maxlength="10" dir="ltr" oninput="forceEnglishDigits(this)">
+      <div id="cashoutPhoneError" class="error-msg">الرقم لازم يكون 10 أرقام ويبلش بـ 09</div>
+      <label>المبلغ المرسل عبر شام كاش (ل.س قديمة):</label>
+      <input type="text" id="cashoutSentAmount" readonly placeholder="اضغط واختار المبلغ" dir="ltr" onclick="openAmountsModal('cashout')">
+      <div id="cashoutAmountError" class="error-msg">اختار مبلغ من القائمة</div>
+      <label id="cashoutFeeLabel">قيمة العمولة 10%:</label>
+      <input type="text" id="cashoutFeeAmount" placeholder="تُحسب تلقائياً" dir="ltr" readonly>
+      <label>المبلغ الذي ستستلمه كاش:</label>
+      <input type="text" id="cashoutNetAmount" placeholder="المبلغ بعد خصم العمولة" dir="ltr" readonly style="color:#4ade80;font-weight:900">
+      <div id="cashoutCalcNote" class="calc-note">العمولة 10% تُخصم من المبلغ المرسل</div>
+      <label class="check-box"><input type="checkbox" id="cashoutPaid"><span>تم إرسال المبلغ عبر شام كاش</span></label>
+      <a href="#" onclick="return confirmShamCashout(event)" class="btn btn-cyan-dark" style="display:block;text-align:center;text-decoration:none">تأكيد طلب استلام الكاش واتساب</a>
+    </div>
+  </div>
+
+  <div id="sham-receive-box" class="hidden">
+    <div class="receive-title">استلام شام كاش</div>
+    <div class="sham-box">
+      <div class="muted" style="color:#cbd5e1;margin-bottom:6px">ادفع كاش، وبيوصلك المبلغ شام كاش بعد خصم العمولة</div>
+      <label>رقم هاتفك للتواصل:</label>
+      <input type="tel" id="receivePhone" placeholder="09xxxxxxxx" inputmode="numeric" maxlength="10" dir="ltr" oninput="forceEnglishDigits(this)">
+      <div id="receivePhoneError" class="error-msg">الرقم لازم يكون 10 أرقام ويبلش بـ 09</div>
+      <label>المبلغ الذي ستدفعه كاش (ل.س قديمة):</label>
+      <input type="text" id="receiveCashAmount" readonly placeholder="اضغط واختار المبلغ" dir="ltr" onclick="openAmountsModal('receive')">
+      <div id="receiveCashError" class="error-msg">اختار مبلغ من القائمة</div>
+      <label id="receiveFeeLabel">قيمة العمولة 10%:</label>
+      <input type="text" id="receiveFeeAmount" placeholder="تُحسب تلقائياً" dir="ltr" readonly>
+      <label>المبلغ الذي سيصلك شام كاش:</label>
+      <input type="text" id="receiveNetAmount" placeholder="المبلغ بعد خصم العمولة" dir="ltr" readonly style="color:#4ade80;font-weight:900">
+      <div id="receiveCalcNote" class="calc-note">المبلغ = المبلغ كاش - العمولة</div>
+      <label>رمز الباركود / عنوان محفظة شام كاش الخاصة بك:</label>
+      <input type="text" id="receiveWallet" placeholder="الصق عنوان محفظتك هنا" dir="ltr">
+      <div id="receiveWalletError" class="error-msg">اكتب عنوان محفظة شام كاش الخاصة بك</div>
+      <label class="check-box"><input type="checkbox" id="receivePaid"><span>تم دفع المبلغ كاش / جاهز للدفع</span></label>
+      <a href="#" onclick="return confirmShamReceive(event)" class="btn btn-cyan-dark" style="display:block;text-align:center;text-decoration:none">تأكيد طلب استلام شام كاش واتساب</a>
+    </div>
+  </div>
 </div>
+
 <div id="pay-syriatel" class="hidden">
-<span class="badge" style="background:#facc15;color:#000">سيريتل كاش</span><div class="receive-title">حوّل على رقم سيريتل كاش</div>
-<div class="qr-wrap"><img id="qrSyriatel" src="https://i.ibb.co/XZKyB880/1796980328150.png" alt="باركود سيريتل كاش" onerror="this.src='https://via.placeholder.com/165x150?text=QR'"></div>
-<div class="muted">رقم سيريتل كاش:</div><div class="wallet-id" id="walletSyriatel" style="font-size:17px;letter-spacing:2px">0930688067</div>
-<button class="copy-btn" id="copySyriatelBtn" style="background:#facc15" onclick="copyText(settings.walletSyriatel,'تم نسخ رقم سيريتل كاش ✅')">نسخ رقم سيريتل كاش</button>
-<button class="copy-btn" id="copySyriatelCodeBtn" style="background:#334155;color:#fff" onclick="copySyriatelCode()">نسخ كود التحويل *3040#</button>
-<p class="muted" style="margin-top:5px">من موبايلك اطلب <b id="syriatelCodeHint" style="color:#fff" dir="ltr">*3040#</b> واختار تحويل واكتب الرقم.</p>
+  <span class="badge" style="background:#facc15;color:#000">سيريتل كاش</span>
+  <div class="receive-title">حوّل على رقم سيريتل كاش</div>
+  <div class="qr-wrap"><img id="qrSyriatel" src="https://i.ibb.co/XZKyB880/1796980328150.png" alt="باركود سيريتل كاش"></div>
+  <div class="muted">رقم سيريتل كاش:</div>
+  <div class="wallet-id" id="walletSyriatel" style="font-size:17px;letter-spacing:2px">0930688067</div>
+  <button class="copy-btn" id="copySyriatelBtn" style="background:#facc15" onclick="copyText(settings.walletSyriatel,'تم نسخ رقم سيريتل كاش ✅')">نسخ رقم سيريتل كاش</button>
+  <button class="copy-btn" id="copySyriatelCodeBtn" style="background:#334155;color:#fff" onclick="copySyriatelCode()">نسخ كود التحويل *3040#</button>
+  <p class="muted" style="margin-top:5px">من موبايلك اطلب <b id="syriatelCodeHint" style="color:#fff" dir="ltr">*3040#</b> واختار تحويل واكتب الرقم.</p>
 </div>
+
 <div id="pay-service" class="hidden">
-<span class="badge" style="background:#f97316">تحويل رصيد سيريتل</span><div class="receive-title">تحويل رصيد سيريتل - الدفع عبر شام كاش</div>
-<div class="service-box">
-<div style="text-align:center"><div style="font-size:12px;font-weight:900;color:#00b4d8;margin-bottom:4px">امسح باركود شام كاش للدفع</div><div class="qr-wrap qr-service"><img id="qrShamService" src="https://i.ibb.co/C3H2pt5v/IMG.jpg" alt="باركود شام كاش" onerror="this.src='https://via.placeholder.com/230x210?text=QR'"></div><div style="font-size:11px;color:#94a3b8"><span id="serviceWalletText" style="font-family:monospace;direction:ltr">48a90f992b156b303a88789dd3bb97d5</span></div></div>
-<button class="copy-btn" style="background:#00b4d8;margin-top:8px;margin-bottom:8px" onclick="copyText(settings.walletSham,'تم نسخ محفظة شام كاش ✅')">نسخ محفظة شام كاش للدفع</button>
-<label>الرقم:</label><input type="tel" id="servicePhone" placeholder="09xxxxxxxx" inputmode="numeric" maxlength="10" dir="ltr" oninput="forceEnglishDigits(this)"><div id="phoneError" class="error-msg">الرقم لازم يكون 10 أرقام ويبلش بـ 09</div>
-<label>كمية التعبئة:</label><input type="text" id="serviceAmount" readonly placeholder="اضغط واختار" dir="ltr" onclick="openCatsModal()">
-<label>يجب تحويل المبلغ الموجود في الخانة أدناه عبر شام كاش</label><input type="tel" id="serviceSentAmount" placeholder="يُحسب تلقائياً" dir="ltr" readonly><div id="calcNote" class="calc-note">المبلغ = فئة التعبئة + 30%</div>
-<label class="check-box"><input type="checkbox" id="servicePaid"><span>تم الدفع عبر شام كاش</span></label>
-<a href="#" onclick="return confirmService(event)" class="btn btn-orange" style="display:block;text-align:center;text-decoration:none">تأكيد طلب تحويل الرصيد</a>
-</div></div>
+  <span class="badge" style="background:#f97316">تحويل رصيد سيريتل</span>
+  <div class="receive-title">تحويل رصيد سيريتل - الدفع عبر شام كاش</div>
+  <div class="service-box">
+    <div style="text-align:center">
+      <div style="font-size:12px;font-weight:900;color:#00b4d8;margin-bottom:4px">امسح باركود شام كاش للدفع</div>
+      <div class="qr-wrap qr-service"><img id="qrShamService" src="https://i.ibb.co/C3H2pt5v/IMG.jpg" alt="باركود شام كاش"></div>
+      <div style="font-size:11px;color:#94a3b8"><span id="serviceWalletText" style="font-family:monospace;direction:ltr">48a90f992b156b303a88789dd3bb97d5</span></div>
+    </div>
+    <button class="copy-btn" style="background:#00b4d8;margin-top:8px;margin-bottom:8px" onclick="copyText(settings.walletSham,'تم نسخ محفظة شام كاش ✅')">نسخ محفظة شام كاش للدفع</button>
+    <label>الرقم:</label>
+    <input type="tel" id="servicePhone" placeholder="09xxxxxxxx" inputmode="numeric" maxlength="10" dir="ltr" oninput="forceEnglishDigits(this)">
+    <div id="phoneError" class="error-msg">الرقم لازم يكون 10 أرقام ويبلش بـ 09</div>
+    <label>كمية التعبئة:</label>
+    <input type="text" id="serviceAmount" readonly placeholder="اضغط واختار" dir="ltr" onclick="openCatsModal()">
+    <label>يجب تحويل المبلغ الموجود في الخانة أدناه عبر شام كاش</label>
+    <input type="tel" id="serviceSentAmount" placeholder="يُحسب تلقائياً" dir="ltr" readonly>
+    <div id="calcNote" class="calc-note">المبلغ = فئة التعبئة + 30%</div>
+    <label class="check-box"><input type="checkbox" id="servicePaid"><span>تم الدفع عبر شام كاش</span></label>
+    <a href="#" onclick="return confirmService(event)" class="btn btn-orange" style="display:block;text-align:center;text-decoration:none">تأكيد طلب تحويل الرصيد</a>
+  </div>
+</div>
+
 <div id="pay-bills" class="hidden">
-<span class="badge" style="background:#a855f7">فاتورة الكهرباء</span><div class="receive-title">الشركة السورية للكهرباء</div>
-<div class="bills-box">
-<label>المحافظة:</label><select id="billGov"><option value="حمص" selected>حمص</option><option>دمشق</option><option>ريف دمشق</option><option>حلب</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>درعا</option><option>السويداء</option><option>القنيطرة</option><option>دير الزور</option><option>الحسكة</option><option>الرقة</option></select>
-<label>رقم الاشتراك:</label><input type="tel" id="billSubNo" placeholder="أدخل رقم الاشتراك" inputmode="numeric" dir="ltr" oninput="forceEnglishDigits(this)"><div id="billSubError" class="error-msg">اكتب رقم الاشتراك</div>
-<label>رقم الفوترة:</label><input type="tel" id="billBillingNo" placeholder="أدخل رقم الفوترة" inputmode="numeric" dir="ltr" oninput="forceEnglishDigits(this)"><div id="billBillingError" class="error-msg">اكتب رقم الفوترة</div>
-<label>رقم هاتفك للتواصل:</label><input type="tel" id="billPhone" placeholder="09xxxxxxxx" inputmode="numeric" maxlength="10" dir="ltr" oninput="forceEnglishDigits(this)"><div id="billPhoneError" class="error-msg">الرقم لازم يكون 10 أرقام ويبلش بـ 09</div>
-<div class="muted" style="margin:4px 0 6px;color:#cbd5e1">سيتم الاستعلام عن قيمة الفاتورة وإبلاغك بالمبلغ الإجمالي لإتمام الدفع</div>
-<a href="#" onclick="return confirmBill(event)" class="btn btn-purple" style="display:block;text-align:center;text-decoration:none">إرسال بيانات فاتورة الكهرباء واتساب</a>
-</div></div>
-<a id="confirmLink" href="https://wa.me/963930688067" target="_blank" rel="noopener" class="btn btn-green" style="display:block;text-align:center;text-decoration:none;margin-top:7px">تأكيد التحويل واتساب</a>
+  <span class="badge" style="background:#a855f7">فاتورة الكهرباء</span>
+  <div class="receive-title">الشركة السورية للكهرباء</div>
+  <div class="bills-box">
+    <label>المحافظة:</label>
+    <select id="billGov"><option value="حمص" selected>حمص</option><option>دمشق</option><option>ريف دمشق</option><option>حلب</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>درعا</option><option>السويداء</option><option>القنيطرة</option><option>دير الزور</option><option>الحسكة</option><option>الرقة</option></select>
+    <label>رقم الاشتراك:</label>
+    <input type="tel" id="billSubNo" placeholder="أدخل رقم الاشتراك" inputmode="numeric" dir="ltr" oninput="forceEnglishDigits(this)">
+    <div id="billSubError" class="error-msg">اكتب رقم الاشتراك</div>
+    <label>رقم الفوترة:</label>
+    <input type="tel" id="billBillingNo" placeholder="أدخل رقم الفوترة" inputmode="numeric" dir="ltr" oninput="forceEnglishDigits(this)">
+    <div id="billBillingError" class="error-msg">اكتب رقم الفوترة</div>
+    <label>رقم هاتفك للتواصل:</label>
+    <input type="tel" id="billPhone" placeholder="09xxxxxxxx" inputmode="numeric" maxlength="10" dir="ltr" oninput="forceEnglishDigits(this)">
+    <div id="billPhoneError" class="error-msg">الرقم لازم يكون 10 أرقام ويبلش بـ 09</div>
+    <div class="muted" style="margin:4px 0 6px;color:#cbd5e1">سيتم الاستعلام عن قيمة الفاتورة وإبلاغك بالمبلغ الإجمالي لإتمام الدفع</div>
+    <a href="#" onclick="return confirmBill(event)" class="btn btn-purple" style="display:block;text-align:center;text-decoration:none">إرسال بيانات فاتورة الكهرباء واتساب</a>
+  </div>
+</div>
+
+<a id="confirmLink" href="https://wa.me/963930688067" class="btn btn-green" style="display:block;text-align:center;text-decoration:none;margin-top:7px">تأكيد التحويل واتساب</a>
 </div>
 </div></div></div></section>
+
 <div class="modal" id="catsModal"><div class="modal-box" style="border:2px solid #f97316"><h3 style="text-align:center">اختار فئة التعبئة</h3><input id="catSearch" placeholder="ابحث..." dir="ltr" inputmode="numeric" oninput="forceEnglishDigits(this);renderCatsTable(this.value)"><div class="catTable" id="catsTable"></div><button class="btn btn-gray" style="width:100%;margin-top:10px" onclick="closeCatsModal()">إغلاق</button></div></div>
 <div class="modal" id="amountsModal"><div class="modal-box" style="border:2px solid #00b4d8"><h3 style="text-align:center">اختار المبلغ</h3><p class="muted">من 10,000 لحد 500,000 ل.س قديمة</p><input id="amountSearch" placeholder="ابحث..." dir="ltr" inputmode="numeric" oninput="forceEnglishDigits(this);renderAmountsTable(this.value)"><div class="catTable" id="amountsTable"></div><button class="btn btn-gray" style="width:100%;margin-top:10px" onclick="closeAmountsModal()">إغلاق</button></div></div>
-<div class="modal" id="adminModal"><div class="modal-box"><h2 style="text-align:center;margin-bottom:12px;font-size:17px">لوحة التحكم</h2>
-<div id="loginBox"><p id="setupPassHint" style="font-size:12px;color:#facc15;text-align:center;margin-bottom:8px;display:none">أول مرة: اختر كلمة مرور قوية للأدمن</p><input type="password" id="adminPass" placeholder="كلمة المرور"><button class="btn btn-blue" onclick="checkPass()">دخول</button><button class="btn btn-gray" style="width:100%;margin-top:8px" onclick="closeAdmin()">إغلاق</button></div>
-<div id="adminBox" style="display:none">
-<div class="section-title">عمولة شام كاش</div><label>اختار العمولة:</label><select id="editShamFee"><option value="0.10">10% - عمولة شام كاش</option><option value="0.05">5% - عمولة شام كاش</option></select>
-<p class="muted" style="text-align:right">بتتغير فوراً بعد الحفظ. للتثبيت لكل الزوار غيّر الرقم بسطر DEFAULT_SHAM_FEE بالكود واعمل Commit.</p>
-<button class="btn btn-blue" style="background:#facc15;color:#000" onclick="copyFeeCode()">نسخ سطر العمولة للنشر</button>
-<div class="section-title">محتوى الموقع</div><label>اسمك:</label><input type="text" id="editName"><label>العنوان الرئيسي:</label><input type="text" id="editMainTitle"><label>رسالة الإغلاق:</label><input type="text" id="editClosedMsg">
-<div class="section-title">شام كاش</div><label>عنوان محفظة شام كاش:</label><input type="text" id="newWalletSham" dir="ltr"><label>رابط صورة QR شام كاش:</label><input type="text" id="newQrSham" dir="ltr">
-<div class="section-title">سيريتل كاش</div><label>رقم سيريتل كاش:</label><input type="text" id="newWalletSyriatel" dir="ltr"><label>رابط صورة QR سيريتل:</label><input type="text" id="newQrSyriatel" dir="ltr"><label>كود التحويل:</label><input type="text" id="editSyriatelCode" dir="ltr">
-<div class="section-title">إعدادات عامة</div><label>رقم الواتساب (963...):</label><input type="text" id="newWa" dir="ltr"><label>الحالة:</label><select id="newStatus"><option value="on">متاح</option><option value="off">متوقف</option></select><label>تشغيل خدمة تحويل الرصيد؟</label><select id="editServiceEnabled"><option value="on">مفعلة</option><option value="off">موقفة</option></select><label>تشغيل قسم فواتير الكهرباء؟</label><select id="editBillsEnabled"><option value="on">مفعلة</option><option value="off">موقفة</option></select>
-<button class="btn btn-blue" style="margin-top:12px" onclick="saveSettings()">حفظ للمعاينة</button><button class="btn btn-gray" style="width:100%;margin-top:8px" onclick="closeAdmin()">إغلاق</button>
-<hr style="margin:12px 0;border-color:#334155"><label>كلمة مرور جديدة:</label><input type="password" id="newAdminPass" placeholder="كلمة جديدة قوية"><button class="btn btn-blue" onclick="changePassword()">تغيير كلمة المرور</button>
-</div></div></div>
+
+<div class="modal" id="adminModal">
+  <div class="modal-box">
+    <h2 style="text-align:center;margin-bottom:12px;font-size:17px">لوحة التحكم</h2>
+    <div id="loginBox">
+      <p id="setupPassHint" style="font-size:12px;color:#facc15;text-align:center;margin-bottom:8px;display:none">أول مرة: اختر كلمة مرور قوية للأدمن</p>
+      <input type="password" id="adminPass" placeholder="كلمة المرور">
+      <button class="btn btn-blue" onclick="checkPass()">دخول</button>
+      <button class="btn btn-gray" style="width:100%;margin-top:8px" onclick="closeAdmin()">إغلاق</button>
+    </div>
+    <div id="adminBox" style="display:none">
+      <div class="section-title">عمولة شام كاش</div>
+      <label>اختار العمولة:</label>
+      <select id="editShamFee"><option value="0.10">10% - عمولة شام كاش</option><option value="0.05">5% - عمولة شام كاش</option></select>
+      <p class="muted" style="text-align:right">بتتغير فوراً بعد الحفظ. للتثبيت لكل الزوار غيّر الرقم بسطر DEFAULT_SHAM_FEE بالكود واعمل Commit.</p>
+      <button class="btn btn-blue" style="background:#facc15;color:#000" onclick="copyFeeCode()">نسخ سطر العمولة للنشر</button>
+
+      <div class="section-title">محتوى الموقع</div>
+      <label>اسمك:</label><input type="text" id="editName">
+      <label>المنطقة:</label><input type="text" id="editArea">
+      <label>العنوان الترحيبي:</label><input type="text" id="editMainTitle">
+      <label>رسالة الإغلاق:</label><input type="text" id="editClosedMsg">
+
+      <div class="section-title">شام كاش</div>
+      <label>عنوان محفظة شام كاش:</label><input type="text" id="newWalletSham" dir="ltr">
+      <label>رابط صورة QR شام كاش:</label><input type="text" id="newQrSham" dir="ltr">
+
+      <div class="section-title">سيريتل كاش</div>
+      <label>رقم سيريتل كاش:</label><input type="text" id="newWalletSyriatel" dir="ltr">
+      <label>رابط صورة QR سيريتل:</label><input type="text" id="newQrSyriatel" dir="ltr">
+      <label>كود التحويل:</label><input type="text" id="editSyriatelCode" dir="ltr">
+
+      <div class="section-title">إعدادات عامة</div>
+      <label>رقم الواتساب (963...):</label><input type="text" id="newWa" dir="ltr">
+      <label>الحالة:</label><select id="newStatus"><option value="on">متاح</option><option value="off">متوقف</option></select>
+      <label>تشغيل خدمة تحويل الرصيد؟</label><select id="editServiceEnabled"><option value="on">مفعلة</option><option value="off">موقفة</option></select>
+      <label>تشغيل قسم فواتير الكهرباء؟</label><select id="editBillsEnabled"><option value="on">مفعلة</option><option value="off">موقفة</option></select>
+
+      <button class="btn btn-blue" style="margin-top:12px" onclick="saveSettings()">حفظ للمعاينة</button>
+      <button class="btn btn-gray" style="width:100%;margin-top:8px" onclick="closeAdmin()">إغلاق</button>
+      <hr style="margin:12px 0;border-color:#334155">
+      <label>كلمة مرور جديدة:</label><input type="password" id="newAdminPass" placeholder="كلمة جديدة قوية">
+      <button class="btn btn-blue" onclick="changePassword()">تغيير كلمة المرور</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status">تم ✅</div>
 <footer id="footerText" ondblclick="openAdmin()">خدمات أحمد الإلكترونية - 0930688067</footer>
+
 <script>
-const DEFAULT_SHAM_FEE=0.10;
-const DEFAULTS={name:"أحمد القواص",area:"أم التين",mainTitle:"",footer:"خدمات أحمد الإلكترونية - 0930688067",closedMsg:"⛔ الاستلام متوقف حالياً، جرب بعد شوي",walletSham:"48a90f992b156b303a88789dd3bb97d5",qrSham:"https://i.ibb.co/C3H2pt5v/IMG.jpg",walletSyriatel:"0930688067",qrSyriatel:"https://i.ibb.co/XZKyB880/1796980328150.png",syriatelCode:"*3040#",wa:"963930688067",open:"on",serviceEnabled:"on",billsEnabled:"on",shamFee:DEFAULT_SHAM_FEE};
-const CATS=[288,384,480,576,961,2019,2307,2403,2596,3076,4038,4519,4807,5288,6250,6826,7211,7788,8173,8653,9615,10096,10576,11538,12500,13076,14423,16057,16346,17307,18365,19230,21153,24038,28846,31730,37019,43269,48076,57692,62500,72115,76923,95192];
-const AMOUNTS=[];for(let a=10000;a<=500000;a+=10000)AMOUNTS.push(a);
-const FEE_RATE=0.30;let selectedCat=null,amountTarget=null;let settings={...DEFAULTS};
-try{const s=localStorage.getItem('sham_admin_preview_v2');if(s){const p=JSON.parse(s);if(p&&typeof p==='object')settings={...DEFAULTS,...p};}}catch(e){}
-let currentPay='sham',shamMode='send';const $=id=>document.getElementById(id);
-const toEnglishDigits=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^\d]/g,'');
-function forceEnglishDigits(el){const pos=el.selectionStart??el.value.length;const c=toEnglishDigits(el.value);const diff=el.value.length-c.length;el.value=c;try{el.setSelectionRange(Math.max(0,pos-diff),Math.max(0,pos-diff));}catch(e){}}
-async function hashPass(p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
-function showToast(t){const e=$('toast');e.innerText=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2500);}
-const fmt=n=>{const num=Number(String(n??'').replace(/,/g,''));return isNaN(num)?'0':num.toLocaleString('en-US');};
-const shamPct=()=>Math.round((Number(settings.shamFee)||0.10)*100);
-function shamFeeAmt(a){return Math.ceil(Number(a)*(Number(settings.shamFee)||0.10));}
-function shamNet(a){return Math.ceil(Number(a)*(1-(Number(settings.shamFee)||0.10)));}
-function refreshFeeUI(){const p=shamPct();$('shamFeePill').innerText='العمولة: '+p+'%';$('homeFeeSham').innerText=p+'%';$('cashoutFeeLabel').innerText='قيمة العمولة '+p+'%:';$('receiveFeeLabel').innerText='قيمة العمولة '+p+'%:';$('cashoutCalcNote').innerText='العمولة '+p+'% تُخصم من المبلغ المرسل';$('receiveCalcNote').innerText='المبلغ = المبلغ كاش - '+p+'% عمولة';updateCashoutCalc();updateReceiveCalc();}
-function updateCashoutCalc(){const amt=Number(String($('cashoutSentAmount').value||'').replace(/,/g,''));if(!amt||isNaN(amt)){$('cashoutFeeAmount').value='';$('cashoutNetAmount').value='';return;}$('cashoutFeeAmount').value=fmt(shamFeeAmt(amt));$('cashoutNetAmount').value=fmt(shamNet(amt));}
-function updateReceiveCalc(){const amt=Number(String($('receiveCashAmount').value||'').replace(/,/g,''));if(!amt||isNaN(amt)){$('receiveFeeAmount').value='';$('receiveNetAmount').value='';return;}$('receiveFeeAmount').value=fmt(shamFeeAmt(amt));$('receiveNetAmount').value=fmt(shamNet(amt));}
-function updateCalcNote(){const amt=Number(String($('serviceAmount').value||'').replace(/,/g,''));if(!amt||isNaN(amt)){$('calcNote').innerText='المبلغ = فئة التعبئة + 30%';return;}$('calcNote').innerText=fmt(amt)+' + 30% = '+fmt(Math.ceil(amt*1.30))+' ل.س';}
-async function copyText(txt,msg){try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(txt);else{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}showToast(msg||'تم النسخ ✅');}catch(e){showToast('ما قدرت انسخ، انسخها يدوياً');}}
-function copySyriatelCode(){const rawCode=String(settings.syriatelCode||'*3040#').trim();const num=toEnglishDigits(settings.walletSyriatel);const cleanCode=rawCode.endsWith('#')?rawCode.slice(0,-1):rawCode;const finalCode=num?(cleanCode+'*'+num+'#'):rawCode;copyText(finalCode,'تم نسخ كود سيريتل ✅');}
-function copyFeeCode(){copyText('const DEFAULT_SHAM_FEE = '+settings.shamFee+';','تم نسخ سطر العمولة ✅');}
-const isValidPhone=p=>/^09\d{8}$/.test(toEnglishDigits(p));
-const isValidAmount=a=>{const n=Number(String(a).replace(/,/g,''));return !isNaN(n)&&n>=100;};
-function openService(p){if(p==='service'&&settings.serviceEnabled==='off'){showToast('الخدمة متوقفة حالياً ⛔');return;}if(p==='bills'&&settings.billsEnabled==='off'){showToast('خدمة الفواتير متوقفة حالياً ⛔');return;}currentPay=p;$('homeView').classList.add('hidden');$('serviceView').classList.remove('hidden');$('pay-sham').classList.toggle('hidden',p!=='sham');$('pay-syriatel').classList.toggle('hidden',p!=='syriatel');$('pay-service').classList.toggle('hidden',p!=='service');$('pay-bills').classList.toggle('hidden',p!=='bills');$('servicePageTitle').innerText=p==='sham'?'شام كاش - إرسال / استلام':p==='syriatel'?'سيريتل كاش':p==='service'?'تحويل رصيد سيريتل':'دفع فواتير الكهرباء';$('confirmLink').style.display=p==='syriatel'?'block':'none';updateWaLinks();window.scrollTo(0,0);}
-function goHome(){$('serviceView').classList.add('hidden');$('homeView').classList.remove('hidden');window.scrollTo(0,0);}
-function switchShamMode(m){shamMode=m;$('btnShamSend').classList.toggle('active',m==='send');$('btnShamReceive').classList.toggle('active',m==='receive');$('sham-send-box').classList.toggle('hidden',m!=='send');$('sham-receive-box').classList.toggle('hidden',m!=='receive');}
-function openCatsModal(){$('catsModal').style.display='flex';renderCatsTable('');}
-function closeCatsModal(){$('catsModal').style.display='none';}
-function renderCatsTable(q){q=toEnglishDigits(q||'');const list=CATS.filter(c=>!q||String(c).includes(q));$('catsTable').innerHTML=list.map(c=>`<div class="catRow ${String(selectedCat)===String(c)?'selected':''}" onclick="selectCat(${c})"><span><b dir="ltr">${fmt(c)}</b> ل.س</span><span>✅ اختار</span></div>`).join('')||'<p style="text-align:center;color:#94a3b8">لا يوجد فئة مطابقة</p>';}
-function selectCat(amt){selectedCat=amt;$('serviceAmount').value=String(amt);$('serviceSentAmount').value=String(Math.ceil(amt*(1+FEE_RATE)));updateCalcNote();closeCatsModal();showToast('تم اختيار فئة '+fmt(amt)+' ✅');}
-function openAmountsModal(t){amountTarget=t;$('amountsModal').style.display='flex';renderAmountsTable('');}
-function closeAmountsModal(){$('amountsModal').style.display='none';}
-function renderAmountsTable(q){q=toEnglishDigits(q||'');const list=AMOUNTS.filter(c=>!q||String(c).includes(q));$('amountsTable').innerHTML=list.map(c=>`<div class="catRow" onclick="selectAmount(${c})"><span><b dir="ltr">${fmt(c)}</b> ل.س</span><span>✅ اختار</span></div>`).join('')||'<p style="text-align:center;color:#94a3b8">لا يوجد مبلغ مطابق</p>';}
-function selectAmount(amt){if(amountTarget==='cashout'){$('cashoutSentAmount').value=String(amt);updateCashoutCalc();}else{$('receiveCashAmount').value=String(amt);updateReceiveCalc();}closeAmountsModal();showToast('تم اختيار مبلغ '+fmt(amt)+' ✅');}
-function buildWaUrl(t){return "https://wa.me/"+settings.wa+"?text="+encodeURIComponent(t);}
-function updateWaLinks(){let d=new Date();let date=d.toLocaleDateString('ar-SY')+' '+d.toLocaleTimeString('ar-SY',{hour:'2-digit',minute:'2-digit'});$('confirmLink').href=buildWaUrl("*تحويل جديد - سيريتل كاش*\n----------------\n🕐 التاريخ: "+date+"\n----------------\nتم التحويل ✅ سأرسل صورة الإشعار الآن.");}
-function confirmShamCashout(e){e.preventDefault();const phone=toEnglishDigits($('cashoutPhone').value);const sent=$('cashoutSentAmount').value;const fee=$('cashoutFeeAmount').value;const net=$('cashoutNetAmount').value;if(!isValidPhone(phone)){$('cashoutPhoneError').style.display='block';showToast('الرقم غلط! لازم 10 أرقام ويبلش بـ 09');return false;}$('cashoutPhoneError').style.display='none';if(!isValidAmount(sent)){showToast('اختار المبلغ أولاً');return false;}if(!$('cashoutPaid').checked){showToast('حط صح على تم الإرسال أولاً ✅');return false;}let d=new Date();let date=d.toLocaleDateString('ar-SY')+' '+d.toLocaleTimeString('ar-SY',{hour:'2-digit',minute:'2-digit'});window.open(buildWaUrl("*طلب جديد - إرسال شام كاش واستلام كاش*\n----------------\n📱 موبايل: "+phone+"\nالمبلغ المرسل شام كاش: "+fmt(sent)+" ل.س\nالعمولة "+shamPct()+"%: "+fee+" ل.س\nالمبلغ المستلم كاش: "+net+" ل.س\n🕐 التاريخ: "+date+"\n----------------\nتم الإرسال ✅ وسأرسل صورة الوصل الآن."),'_blank');return false;}
-function confirmShamReceive(e){e.preventDefault();const phone=toEnglishDigits($('receivePhone').value);const cash=$('receiveCashAmount').value;const fee=$('receiveFeeAmount').value;const net=$('receiveNetAmount').value;const wallet=$('receiveWallet').value.trim();if(!isValidPhone(phone)){$('receivePhoneError').style.display='block';showToast('الرقم غلط!');return false;}$('receivePhoneError').style.display='none';if(!isValidAmount(cash)){showToast('اختار المبلغ أولاً');return false;}if(!wallet){$('receiveWalletError').style.display='block';showToast('اكتب محفظة شام كاش الخاصة بك');return false;}$('receiveWalletError').style.display='none';if(!$('receivePaid').checked){showToast('حط صح على تم الدفع أولاً ✅');return false;}let d=new Date();let date=d.toLocaleDateString('ar-SY')+' '+d.toLocaleTimeString('ar-SY',{hour:'2-digit',minute:'2-digit'});window.open(buildWaUrl("*طلب جديد - استلام شام كاش*\n----------------\n📱 موبايل: "+phone+"\nالمبلغ المدفوع كاش: "+fmt(cash)+" ل.س\nالعمولة "+shamPct()+"%: "+fee+" ل.س\nالمبلغ الواصل شام كاش: "+net+" ل.س\nمحفظة الزبون: "+wallet+"\n🕐 التاريخ: "+date+"\n----------------\nتم الدفع ✅ بانتظار التحويل."),'_blank');return false;}
-function confirmService(e){e.preventDefault();const phone=toEnglishDigits($('servicePhone').value);const amount=$('serviceAmount').value;const sent=$('serviceSentAmount').value;if(!isValidPhone(phone)){$('phoneError').style.display='block';showToast('الرقم غلط!');return false;}$('phoneError').style.display='none';if(!isValidAmount(amount)){showToast('اختار فئة التعبئة أولاً');return false;}if(!$('servicePaid').checked){showToast('حط صح على تم الدفع أولاً ✅');return false;}let d=new Date();let date=d.toLocaleDateString('ar-SY')+' '+d.toLocaleTimeString('ar-SY',{hour:'2-digit',minute:'2-digit'});window.open(buildWaUrl("*طلب جديد - تحويل رصيد سيريتل*\n----------------\n📱 الرقم: "+phone+"\nكمية التعبئة: "+fmt(amount)+" ل.س\nالمبلغ المحوّل عبر شام كاش: "+fmt(sent)+" ل.س\nمحفظة شام كاش: "+settings.walletSham+"\n🕐 التاريخ: "+date+"\n----------------\nتم الدفع ✅ وسأرسل صورة الوصل الآن."),'_blank');return false;}
-function confirmBill(e){e.preventDefault();const gov=$('billGov').value;const sub=toEnglishDigits($('billSubNo').value);const bill=toEnglishDigits($('billBillingNo').value);const phone=toEnglishDigits($('billPhone').value);if(!sub){$('billSubError').style.display='block';showToast('اكتب رقم الاشتراك');return false;}$('billSubError').style.display='none';if(!bill){$('billBillingError').style.display='block';showToast('اكتب رقم الفوترة');return false;}$('billBillingError').style.display='none';if(!isValidPhone(phone)){$('billPhoneError').style.display='block';showToast('الرقم غلط!');return false;}$('billPhoneError').style.display='none';let d=new Date();let date=d.toLocaleDateString('ar-SY')+' '+d.toLocaleTimeString('ar-SY',{hour:'2-digit',minute:'2-digit'});window.open(buildWaUrl("*طلب جديد - دفع فاتورة كهرباء*\n----------------\nالمحافظة: "+gov+"\nرقم الاشتراك: "+sub+"\nرقم الفوترة: "+bill+"\nموبايل: "+phone+"\n🕐 التاريخ: "+date+"\n----------------\nبانتظار الاستعلام عن قيمة الفاتورة."),'_blank');return false;}
-function applySettings(){document.title=settings.name+' - '+settings.area;$('logoName').innerText=settings.name;$('footerText').innerText=settings.footer;$('closedMsg').innerText=settings.closedMsg;const w=$('shamSendWalletText');if(w)w.innerText=settings.walletSham;const sw=$('serviceWalletText');if(sw)sw.innerText=settings.walletSham;const q1=$('qrShamSend');if(q1)q1.src=settings.qrSham;const q2=$('qrShamService');if(q2)q2.src=settings.qrSham;const qs=$('qrSyriatel');if(qs)qs.src=settings.qrSyriatel;$('walletSyriatel').innerText=settings.walletSyriatel;const codeBtn=$('copySyriatelCodeBtn');if(codeBtn)codeBtn.innerText='نسخ كود التحويل '+settings.syriatelCode;const codeHint=$('syriatelCodeHint');if(codeHint)codeHint.innerText=settings.syriatelCode;let IS_OPEN=settings.open!=='off';$('headerStatusBox').innerText=IS_OPEN?'متاح الآن':'متوقف حالياً';$('headerStatusBox').classList.toggle('off',!IS_OPEN);$('closedMsg').classList.toggle('hidden',IS_OPEN);$('mainForm').classList.toggle('hidden',!IS_OPEN);$('homeCardService').style.display=settings.serviceEnabled==='off'?'none':'';$('homeCardBills').style.display=settings.billsEnabled==='off'?'none':'';$('editName').value=settings.name;$('editMainTitle').value=settings.mainTitle||'';$('editClosedMsg').value=settings.closedMsg;$('newWalletSham').value=settings.walletSham;$('newQrSham').value=settings.qrSham;$('newWalletSyriatel').value=settings.walletSyriatel;$('newQrSyriatel').value=settings.qrSyriatel;$('editSyriatelCode').value=settings.syriatelCode;$('editServiceEnabled').value=settings.serviceEnabled;$('editBillsEnabled').value=settings.billsEnabled;$('editShamFee').value=String(settings.shamFee);$('newWa').value=settings.wa;$('newStatus').value=settings.open;refreshFeeUI();updateWaLinks();}
-function openAdmin(){$('adminModal').style.display='flex';const has=!!localStorage.getItem('ahmad_pass_hash');$('setupPassHint').style.display=has?'none':'block';}
-function closeAdmin(){$('adminModal').style.display='none';$('loginBox').style.display='block';$('adminBox').style.display='none';}
-async function checkPass(){const v=$('adminPass').value;const stored=localStorage.getItem('ahmad_pass_hash');if(!stored){if(!v){showToast('اختار كلمة مرور أولاً');return;}localStorage.setItem('ahmad_pass_hash',await hashPass(v));$('loginBox').style.display='none';$('adminBox').style.display='block';showToast('تم تعيين كلمة المرور ✅');return;}if(await hashPass(v)===stored){$('loginBox').style.display='none';$('adminBox').style.display='block';}else showToast('كلمة المرور غلط!');}
-async function changePassword(){const np=$('newAdminPass').value.trim();if(!np){showToast('اكتب كلمة جديدة');return;}localStorage.setItem('ahmad_pass_hash',await hashPass(np));showToast('تم تغيير كلمة المرور ✅');}
-function saveSettings(){const v=id=>$(id).value.trim();settings.name=v('editName')||settings.name;settings.mainTitle=v('editMainTitle');settings.closedMsg=v('editClosedMsg')||settings.closedMsg;settings.walletSham=v('newWalletSham')||settings.walletSham;settings.qrSham=v('newQrSham')||settings.qrSham;settings.walletSyriatel=v('newWalletSyriatel')||settings.walletSyriatel;settings.qrSyriatel=v('newQrSyriatel')||settings.qrSyriatel;settings.syriatelCode=v('editSyriatelCode')||settings.syriatelCode;settings.serviceEnabled=$('editServiceEnabled').value;settings.billsEnabled=$('editBillsEnabled').value;settings.shamFee=parseFloat($('editShamFee').value);settings.wa=v('newWa')||settings.wa;settings.open=$('newStatus').value;try{localStorage.setItem('sham_admin_preview_v2',JSON.stringify(settings));}catch(e){}applySettings();showToast('تم حفظ للمعاينة ✅ العمولة هلأ '+shamPct()+'%');}
+const DEFAULT_SHAM_FEE = 0.10;
+const DEFAULTS = {
+  name: "أحمد القواص",
+  area: "أم التين",
+  mainTitle: "أهلاً فيك، اختار الخدمة:",
+  footer: "خدمات أحمد الإلكترونية - 0930688067",
+  closedMsg: "⛔ الاستلام متوقف حالياً، جرب بعد شوي",
+  walletSham: "48a90f992b156b303a88789dd3bb97d5",
+  qrSham: "https://i.ibb.co/C3H2pt5v/IMG.jpg",
+  walletSyriatel: "0930688067",
+  qrSyriatel: "https://i.ibb.co/XZKyB880/1796980328150.png",
+  syriatelCode: "*3040#",
+  wa: "963930688067",
+  open: "on",
+  serviceEnabled: "on",
+  billsEnabled: "on",
+  shamFee: DEFAULT_SHAM_FEE
+};
+
+const CATS = [288,384,480,576,961,2019,2307,2403,2596,3076,4038,4519,4807,5288,6250,6826,7211,7788,8173,8653,9615,10096,10576,11538,12500,13076,14423,16057,16346,17307,18365,19230,21153,24038,28846,31730,37019,43269,48076,57692,62500,72115,76923,95192];
+const AMOUNTS = [];
+for (let a = 10000; a <= 500000; a += 10000) AMOUNTS.push(a);
+const FEE_RATE = 0.30;
+
+let selectedCat = null, amountTarget = null;
+let settings = { ...DEFAULTS };
+
+try {
+  const s = localStorage.getItem('sham_admin_preview_v2');
+  if (s) {
+    const p = JSON.parse(s);
+    if (p && typeof p === 'object') settings = { ...DEFAULTS, ...p };
+  }
+} catch (e) {}
+
+let currentPay = 'sham', shamMode = 'send';
+const $ = id => document.getElementById(id);
+const toEnglishDigits = s => String(s || '')
+  .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+  .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+  .replace(/[^\d]/g, '');
+
+function forceEnglishDigits(el) {
+  const pos = el.selectionStart ?? el.value.length;
+  const c = toEnglishDigits(el.value);
+  const diff = el.value.length - c.length;
+  el.value = c;
+  try { el.setSelectionRange(Math.max(0, pos - diff), Math.max(0, pos - diff)); } catch (e) {}
+}
+
+async function hashPass(p) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(p));
+  return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('');
+}
+
+function showToast(t) {
+  const e = $('toast');
+  e.innerText = t;
+  e.style.display = 'block';
+  clearTimeout(e._t);
+  e._t = setTimeout(() => { e.style.display = 'none'; }, 2500);
+}
+
+const fmt = n => {
+  const num = Number(String(n ?? '').replace(/,/g, ''));
+  return isNaN(num) ? '0' : num.toLocaleString('en-US');
+};
+
+const activeFeeRate = () => {
+  const f = Number(settings.shamFee);
+  return (!isNaN(f) && f >= 0 && f < 1) ? f : DEFAULT_SHAM_FEE;
+};
+
+const shamPct = () => Math.round(activeFeeRate() * 100);
+function shamFeeAmt(a) { return Math.round(Number(a) * activeFeeRate()); }
+function shamNet(a) { return Number(a) - shamFeeAmt(a); }
+
+function refreshFeeUI() {
+  const p = shamPct();
+  $('shamFeePill').innerText = 'العمولة: ' + p + '%';
+  $('homeFeeSham').innerText = p + '%';
+  $('cashoutFeeLabel').innerText = 'قيمة العمولة ' + p + '%:';
+  $('receiveFeeLabel').innerText = 'قيمة العمولة ' + p + '%:';
+  $('cashoutCalcNote').innerText = 'العمولة ' + p + '% تُخصم من المبلغ المرسل';
+  $('receiveCalcNote').innerText = 'المبلغ = المبلغ كاش - ' + p + '% عمولة';
+  updateCashoutCalc();
+  updateReceiveCalc();
+}
+
+function updateCashoutCalc() {
+  const amt = Number(String($('cashoutSentAmount').value || '').replace(/,/g, ''));
+  if (!amt || isNaN(amt)) {
+    $('cashoutFeeAmount').value = '';
+    $('cashoutNetAmount').value = '';
+    return;
+  }
+  $('cashoutFeeAmount').value = fmt(shamFeeAmt(amt));
+  $('cashoutNetAmount').value = fmt(shamNet(amt));
+}
+
+function updateReceiveCalc() {
+  const amt = Number(String($('receiveCashAmount').value || '').replace(/,/g, ''));
+  if (!amt || isNaN(amt)) {
+    $('receiveFeeAmount').value = '';
+    $('receiveNetAmount').value = '';
+    return;
+  }
+  $('receiveFeeAmount').value = fmt(shamFeeAmt(amt));
+  $('receiveNetAmount').value = fmt(shamNet(amt));
+}
+
+function updateCalcNote() {
+  const amt = Number(String($('serviceAmount').value || '').replace(/,/g, ''));
+  if (!amt || isNaN(amt)) {
+    $('calcNote').innerText = 'المبلغ = فئة التعبئة + 30%';
+    return;
+  }
+  $('calcNote').innerText = fmt(amt) + ' + 30% = ' + fmt(Math.ceil(amt * (1 + FEE_RATE))) + ' ل.س';
+}
+
+async function copyText(txt, msg) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(txt);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    showToast(msg || 'تم النسخ ✅');
+  } catch (e) {
+    showToast('ما قدرت انسخ، انسخها يدوياً');
+  }
+}
+
+function copySyriatelCode() {
+  const rawCode = String(settings.syriatelCode || '*3040#').trim();
+  const num = toEnglishDigits(settings.walletSyriatel);
+  const cleanCode = rawCode.endsWith('#') ? rawCode.slice(0, -1) : rawCode;
+  const finalCode = num ? (cleanCode + '*' + num + '#') : rawCode;
+  copyText(finalCode, 'تم نسخ كود سيريتل ✅');
+}
+
+function copyFeeCode() {
+  copyText('const DEFAULT_SHAM_FEE = ' + activeFeeRate() + ';', 'تم نسخ سطر العمولة ✅');
+}
+
+const isValidPhone = p => /^09\d{8}$/.test(toEnglishDigits(p));
+const isValidAmount = (a, list) => {
+  const n = Number(String(a).replace(/,/g, ''));
+  if (isNaN(n) || n <= 0) return false;
+  return Array.isArray(list) ? list.includes(n) : true;
+};
+
+function openService(p) {
+  if (p === 'service' && settings.serviceEnabled === 'off') { showToast('الخدمة متوقفة حالياً ⛔'); return; }
+  if (p === 'bills' && settings.billsEnabled === 'off') { showToast('خدمة الفواتير متوقفة حالياً ⛔'); return; }
+  currentPay = p;
+  $('homeView').classList.add('hidden');
+  $('serviceView').classList.remove('hidden');
+  $('pay-sham').classList.toggle('hidden', p !== 'sham');
+  $('pay-syriatel').classList.toggle('hidden', p !== 'syriatel');
+  $('pay-service').classList.toggle('hidden', p !== 'service');
+  $('pay-bills').classList.toggle('hidden', p !== 'bills');
+  $('servicePageTitle').innerText =
+    p === 'sham' ? 'شام كاش - إرسال / استلام' :
+    p === 'syriatel' ? 'سيريتل كاش' :
+    p === 'service' ? 'تحويل رصيد سيريتل' : 'دفع فواتير الكهرباء';
+  $('confirmLink').style.display = p === 'syriatel' ? 'block' : 'none';
+  updateWaLinks();
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  $('serviceView').classList.add('hidden');
+  $('homeView').classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+
+function switchShamMode(m) {
+  shamMode = m;
+  $('btnShamSend').classList.toggle('active', m === 'send');
+  $('btnShamReceive').classList.toggle('active', m === 'receive');
+  $('sham-send-box').classList.toggle('hidden', m !== 'send');
+  $('sham-receive-box').classList.toggle('hidden', m !== 'receive');
+}
+
+function openCatsModal() { $('catsModal').style.display = 'flex'; renderCatsTable(''); }
+function closeCatsModal() { $('catsModal').style.display = 'none'; }
+function renderCatsTable(q) {
+  q = toEnglishDigits(q || '');
+  const list = CATS.filter(c => !q || String(c).includes(q));
+  $('catsTable').innerHTML = list.map(c =>
+    `<div class="catRow ${String(selectedCat) === String(c) ? 'selected' : ''}" onclick="selectCat(${c})"><span><b dir="ltr">${fmt(c)}</b> ل.س</span><span>✅ اختار</span></div>`
+  ).join('') || '<p style="text-align:center;color:#94a3b8">لا يوجد فئة مطابقة</p>';
+}
+function selectCat(amt) {
+  selectedCat = amt;
+  $('serviceAmount').value = String(amt);
+  $('serviceSentAmount').value = String(Math.ceil(amt * (1 + FEE_RATE)));
+  updateCalcNote();
+  closeCatsModal();
+  showToast('تم اختيار فئة ' + fmt(amt) + ' ✅');
+}
+
+function openAmountsModal(t) { amountTarget = t; $('amountsModal').style.display = 'flex'; renderAmountsTable(''); }
+function closeAmountsModal() { $('amountsModal').style.display = 'none'; }
+function renderAmountsTable(q) {
+  q = toEnglishDigits(q || '');
+  const list = AMOUNTS.filter(c => !q || String(c).includes(q));
+  $('amountsTable').innerHTML = list.map(c =>
+    `<div class="catRow" onclick="selectAmount(${c})"><span><b dir="ltr">${fmt(c)}</b> ل.س</span><span>✅ اختار</span></div>`
+  ).join('') || '<p style="text-align:center;color:#94a3b8">لا يوجد مبلغ مطابق</p>';
+}
+function selectAmount(amt) {
+  if (amountTarget === 'cashout') { $('cashoutSentAmount').value = String(amt); updateCashoutCalc(); }
+  else { $('receiveCashAmount').value = String(amt); updateReceiveCalc(); }
+  closeAmountsModal();
+  showToast('تم اختيار مبلغ ' + fmt(amt) + ' ✅');
+}
+
+function buildWaUrl(t) {
+  const cleanWa = toEnglishDigits(settings.wa) || '963930688067';
+  return 'https://wa.me/' + cleanWa + '?text=' + encodeURIComponent(t);
+}
+
+function goWhatsAppDirect(text) {
+  window.location.href = buildWaUrl(text);
+}
+
+function nowStamp() {
+  const d = new Date();
+  return d.toLocaleDateString('ar-SY') + ' ' + d.toLocaleTimeString('ar-SY', { hour: '2-digit', minute: '2-digit' });
+}
+
+function updateWaLinks() {
+  const msg = '*تحويل جديد - سيريتل كاش*\n----------------\n📱 إلى رقم: ' + settings.walletSyriatel + '\n🕐 التاريخ: ' + nowStamp() + '\n----------------\nتم التحويل ✅ سأرسل صورة الإشعار الآن.';
+  $('confirmLink').href = buildWaUrl(msg);
+}
+
+function confirmShamCashout(e) {
+  e.preventDefault();
+  const phone = toEnglishDigits($('cashoutPhone').value);
+  const sent = $('cashoutSentAmount').value;
+  const fee = $('cashoutFeeAmount').value;
+  const net = $('cashoutNetAmount').value;
+  if (!isValidPhone(phone)) { $('cashoutPhoneError').style.display = 'block'; showToast('الرقم غلط! لازم 10 أرقام ويبلش بـ 09'); return false; }
+  $('cashoutPhoneError').style.display = 'none';
+  if (!isValidAmount(sent, AMOUNTS)) { $('cashoutAmountError').style.display = 'block'; showToast('اختار مبلغ من القائمة أولاً'); return false; }
+  $('cashoutAmountError').style.display = 'none';
+  if (!$('cashoutPaid').checked) { showToast('حط صح على تم الإرسال أولاً ✅'); return false; }
+  goWhatsAppDirect(
+    '*طلب جديد - إرسال شام كاش واستلام كاش*\n----------------\n📱 موبايل: ' + phone +
+    '\nالمبلغ المرسل شام كاش: ' + fmt(sent) + ' ل.س' +
+    '\nالعمولة ' + shamPct() + '%: ' + fee + ' ل.س' +
+    '\nالمبلغ المستلم كاش: ' + net + ' ل.س' +
+    '\n🕐 التاريخ: ' + nowStamp() +
+    '\n----------------\nتم الإرسال ✅ وسأرسل صورة الوصل الآن.'
+  );
+  return false;
+}
+
+function confirmShamReceive(e) {
+  e.preventDefault();
+  const phone = toEnglishDigits($('receivePhone').value);
+  const cash = $('receiveCashAmount').value;
+  const fee = $('receiveFeeAmount').value;
+  const net = $('receiveNetAmount').value;
+  const wallet = $('receiveWallet').value.trim();
+  if (!isValidPhone(phone)) { $('receivePhoneError').style.display = 'block'; showToast('الرقم غلط!'); return false; }
+  $('receivePhoneError').style.display = 'none';
+  if (!isValidAmount(cash, AMOUNTS)) { $('receiveCashError').style.display = 'block'; showToast('اختار مبلغ من القائمة أولاً'); return false; }
+  $('receiveCashError').style.display = 'none';
+  if (!wallet) { $('receiveWalletError').style.display = 'block'; showToast('اكتب محفظة شام كاش الخاصة بك'); return false; }
+  $('receiveWalletError').style.display = 'none';
+  if (!$('receivePaid').checked) { showToast('حط صح على تم الدفع أولاً ✅'); return false; }
+  goWhatsAppDirect(
+    '*طلب جديد - استلام شام كاش*\n----------------\n📱 موبايل: ' + phone +
+    '\nالمبلغ المدفوع كاش: ' + fmt(cash) + ' ل.س' +
+    '\nالعمولة ' + shamPct() + '%: ' + fee + ' ل.س' +
+    '\nالمبلغ الواصل شام كاش: ' + net + ' ل.س' +
+    '\nمحفظة الزبون: ' + wallet +
+    '\n🕐 التاريخ: ' + nowStamp() +
+    '\n----------------\nتم الدفع ✅ بانتظار التحويل.'
+  );
+  return false;
+}
+
+function confirmService(e) {
+  e.preventDefault();
+  const phone = toEnglishDigits($('servicePhone').value);
+  const amount = $('serviceAmount').value;
+  const sent = $('serviceSentAmount').value;
+  if (!isValidPhone(phone)) { $('phoneError').style.display = 'block'; showToast('الرقم غلط!'); return false; }
+  $('phoneError').style.display = 'none';
+  if (!isValidAmount(amount, CATS)) { showToast('اختار فئة التعبئة أولاً'); return false; }
+  if (!$('servicePaid').checked) { showToast('حط صح على تم الدفع أولاً ✅'); return false; }
+  goWhatsAppDirect(
+    '*طلب جديد - تحويل رصيد سيريتل*\n----------------\n📱 الرقم: ' + phone +
+    '\nكمية التعبئة: ' + fmt(amount) + ' ل.س' +
+    '\nالمبلغ المحوّل عبر شام كاش: ' + fmt(sent) + ' ل.س' +
+    '\nمحفظة شام كاش: ' + settings.walletSham +
+    '\n🕐 التاريخ: ' + nowStamp() +
+    '\n----------------\nتم الدفع ✅ وسأرسل صورة الوصل الآن.'
+  );
+  return false;
+}
+
+function confirmBill(e) {
+  e.preventDefault();
+  const gov = $('billGov').value;
+  const sub = toEnglishDigits($('billSubNo').value);
+  const bill = toEnglishDigits($('billBillingNo').value);
+  const phone = toEnglishDigits($('billPhone').value);
+  if (!sub) { $('billSubError').style.display = 'block'; showToast('اكتب رقم الاشتراك'); return false; }
+  $('billSubError').style.display = 'none';
+  if (!bill) { $('billBillingError').style.display = 'block'; showToast('اكتب رقم الفوترة'); return false; }
+  $('billBillingError').style.display = 'none';
+  if (!isValidPhone(phone)) { $('billPhoneError').style.display = 'block'; showToast('الرقم غلط!'); return false; }
+  $('billPhoneError').style.display = 'none';
+  goWhatsAppDirect(
+    '*طلب جديد - دفع فاتورة كهرباء*\n----------------\nالمحافظة: ' + gov +
+    '\nرقم الاشتراك: ' + sub +
+    '\nرقم الفوترة: ' + bill +
+    '\nموبايل: ' + phone +
+    '\n🕐 التاريخ: ' + nowStamp() +
+    '\n----------------\nبانتظار الاستعلام عن قيمة الفاتورة.'
+  );
+  return false;
+}
+
+function applySettings() {
+  document.title = settings.name + ' - ' + settings.area;
+  $('logoName').innerText = settings.name;
+  $('headerArea').innerText = settings.area;
+  $('headerLeftTitle').innerText = 'خدمات ' + settings.name.split(' ')[0] + ' الإلكترونية';
+  $('homeWelcomeText').innerText = settings.mainTitle || 'أهلاً فيك، اختار الخدمة:';
+  $('homeFooterNote').innerHTML = settings.area + ' - واتساب ' + settings.walletSyriatel + '<br>بعد اختيار الخدمة، عبّي البيانات وكبّس تأكيد واتساب.';
+  $('footerText').innerText = settings.footer;
+  $('closedMsg').innerText = settings.closedMsg;
+
+  if ($('shamSendWalletText')) $('shamSendWalletText').innerText = settings.walletSham;
+  if ($('serviceWalletText')) $('serviceWalletText').innerText = settings.walletSham;
+  if ($('qrShamSend')) $('qrShamSend').src = settings.qrSham;
+  if ($('qrShamService')) $('qrShamService').src = settings.qrSham;
+  if ($('qrSyriatel')) $('qrSyriatel').src = settings.qrSyriatel;
+  $('walletSyriatel').innerText = settings.walletSyriatel;
+  if ($('homeSyriatelNum')) $('homeSyriatelNum').innerText = settings.walletSyriatel;
+
+  const codeBtn = $('copySyriatelCodeBtn');
+  if (codeBtn) codeBtn.innerText = 'نسخ كود التحويل ' + settings.syriatelCode;
+  const codeHint = $('syriatelCodeHint');
+  if (codeHint) codeHint.innerText = settings.syriatelCode;
+
+  const isOpen = settings.open !== 'off';
+  $('headerStatusBox').innerText = isOpen ? 'متاح الآن' : 'متوقف حالياً';
+  $('headerStatusBox').classList.toggle('off', !isOpen);
+  $('closedMsg').classList.toggle('hidden', isOpen);
+  $('mainForm').classList.toggle('hidden', !isOpen);
+
+  $('homeCardService').style.display = settings.serviceEnabled === 'off' ? 'none' : '';
+  $('homeCardBills').style.display = settings.billsEnabled === 'off' ? 'none' : '';
+
+  $('editName').value = settings.name;
+  $('editArea').value = settings.area;
+  $('editMainTitle').value = settings.mainTitle || '';
+  $('editClosedMsg').value = settings.closedMsg;
+  $('newWalletSham').value = settings.walletSham;
+  $('newQrSham').value = settings.qrSham;
+  $('newWalletSyriatel').value = settings.walletSyriatel;
+  $('newQrSyriatel').value = settings.qrSyriatel;
+  $('editSyriatelCode').value = settings.syriatelCode;
+  $('editServiceEnabled').value = settings.serviceEnabled;
+  $('editBillsEnabled').value = settings.billsEnabled;
+  $('editShamFee').value = String(activeFeeRate());
+  $('newWa').value = settings.wa;
+  $('newStatus').value = settings.open;
+
+  refreshFeeUI();
+  updateWaLinks();
+}
+
+function openAdmin() {
+  $('adminModal').style.display = 'flex';
+  $('adminPass').value = '';
+  const has = !!localStorage.getItem('ahmad_pass_hash');
+  $('setupPassHint').style.display = has ? 'none' : 'block';
+}
+
+function closeAdmin() {
+  $('adminModal').style.display = 'none';
+  $('adminPass').value = '';
+  $('loginBox').style.display = 'block';
+  $('adminBox').style.display = 'none';
+}
+
+async function checkPass() {
+  const v = $('adminPass').value;
+  const stored = localStorage.getItem('ahmad_pass_hash');
+  if (!stored) {
+    if (!v) { showToast('اختار كلمة مرور أولاً'); return; }
+    localStorage.setItem('ahmad_pass_hash', await hashPass(v));
+    $('adminPass').value = '';
+    $('loginBox').style.display = 'none';
+    $('adminBox').style.display = 'block';
+    showToast('تم تعيين كلمة المرور ✅');
+    return;
+  }
+  if (await hashPass(v) === stored) {
+    $('adminPass').value = '';
+    $('loginBox').style.display = 'none';
+    $('adminBox').style.display = 'block';
+  } else {
+    showToast('كلمة المرور غلط!');
+  }
+}
+
+async function changePassword() {
+  const np = $('newAdminPass').value.trim();
+  if (!np) { showToast('اكتب كلمة جديدة'); return; }
+  localStorage.setItem('ahmad_pass_hash', await hashPass(np));
+  $('newAdminPass').value = '';
+  showToast('تم تغيير كلمة المرور ✅');
+}
+
+function saveSettings() {
+  const v = id => $(id).value.trim();
+  settings.name = v('editName') || settings.name;
+  settings.area = v('editArea') || settings.area;
+  settings.mainTitle = v('editMainTitle');
+  settings.closedMsg = v('editClosedMsg') || settings.closedMsg;
+  settings.walletSham = v('newWalletSham') || settings.walletSham;
+  settings.qrSham = v('newQrSham') || settings.qrSham;
+  settings.walletSyriatel = v('newWalletSyriatel') || settings.walletSyriatel;
+  settings.qrSyriatel = v('newQrSyriatel') || settings.qrSyriatel;
+  settings.syriatelCode = v('editSyriatelCode') || settings.syriatelCode;
+  settings.serviceEnabled = $('editServiceEnabled').value;
+  settings.billsEnabled = $('editBillsEnabled').value;
+  const parsedFee = parseFloat($('editShamFee').value);
+  settings.shamFee = (!isNaN(parsedFee) && parsedFee >= 0 && parsedFee < 1) ? parsedFee : DEFAULT_SHAM_FEE;
+  settings.wa = v('newWa') || settings.wa;
+  settings.open = $('newStatus').value;
+  try { localStorage.setItem('sham_admin_preview_v2', JSON.stringify(settings)); } catch (e) {}
+  applySettings();
+  showToast('تم حفظ للمعاينة ✅ العمولة هلأ ' + shamPct() + '%');
+}
+
+$('adminModal').addEventListener('click', e => { if (e.target === $('adminModal')) closeAdmin(); });
+$('catsModal').addEventListener('click', e => { if (e.target === $('catsModal')) closeCatsModal(); });
+$('amountsModal').addEventListener('click', e => { if (e.target === $('amountsModal')) closeAmountsModal(); });
+
 applySettings();
 </script>
 </body>
